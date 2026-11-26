@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "Messages",
+    "aba_editar": "Modifier le profil",
+    "titulo": "Mes messages",
+    "subtitulo": "Conversations avec vos clients",
+    "carregando": "Chargement des conversations…",
+    "erro_carregar": "Impossible de charger les conversations.",
+    "tentar_novamente": "Réessayer",
+    "sem_conversas": "Aucune conversation pour le moment",
+    "descricao_vazia": "Les messages de vos clients apparaîtront ici.",
+    "fotografia": "Photo",
+    "sem_mensagens": "Aucun message pour le moment.",
+    "conversa": "Conversation",
+    "cliente": "Client",
+    "profissional": "Professionnel",
+    "carregando_conversa": "Chargement de la conversation…",
+    "erro_abrir": "Impossible d’ouvrir cette conversation.",
+    "escreva": "Écrivez un message…",
+    "primeira_mensagem": "Envoyez le premier message !",
+    "erro_enviar": "Impossible d’envoyer le message.",
+    "acesso_fotos": "Autorisez l’accès aux photos pour envoyer une image.",
+    "formato": "Choisissez une photo JPG, PNG ou WebP.",
+    "tamanho": "Choisissez une photo de 5 Mo maximum.",
+    "erro_enviar_foto": "Impossible d’envoyer la photo.",
+    "erro_abrir_foto": "Impossible d’ouvrir la photo.",
+    "erro_carregar_foto": "Impossible de charger la photo.",
+    "ampliar_foto": "Agrandir la photo",
+    "fechar_foto": "Fermer la photo"
+  },
+  "biometria": {
+    "entrar_senha": "Connectez-vous avec votre mot de passe pour continuer.",
+    "conta_diferente": "Compte différent",
+    "indisponivel": "Biométrie indisponible",
+    "configurar": "Configurez l’empreinte digitale ou la reconnaissance faciale dans les réglages de l’appareil.",
+    "falha": "Nous n’avons pas pu vérifier votre identité.",
+    "ativar_pergunta": "Activer l’authentification biométrique ?",
+    "ativar_descricao": "Utilisez votre empreinte digitale ou la reconnaissance faciale pour accéder à ConectaPro.",
+    "agora_nao": "Plus tard",
+    "ativar": "Activer la biométrie",
+    "ativada": "Biométrie activée",
+    "falha_ativar": "Impossible d’activer la biométrie. Réessayez.",
+    "conta_nao_identificada": "Impossible d’identifier le compte.",
+    "falha_escolha": "Impossible d’enregistrer votre choix. Réessayez.",
+    "falha_seguranca": "Impossible de vérifier la sécurité de votre session.",
+    "bloqueio_temporario": "L’accès à ConectaPro est temporairement bloqué. Redémarrez l’application pour réessayer.",
+    "verificar_sessao": "Vérification de la session…",
+    "sair": "Se déconnecter",
+    "desativada": "Biométrie désactivée",
+    "autenticar": "S’authentifier dans ConectaPro",
+    "cancelar": "Annuler",
+    "codigo_dispositivo": "Utiliser le code de l’appareil"
+  },
   "select_language": "Choisissez votre langue",
   "landing": {
     "frase_animada": "Le bon professionnel, numa votre langue.",
@@ -10,7 +62,26 @@
     "ja_tem_conta": "Vous avez déjà un compte ? ",
     "entre_aqui": "Connectez-vous ici."
   },
+  "nova_senha": {
+    "titulo": "Réinitialiser le mot de passe",
+    "subtitulo_codigo": "Saisissez le code à 8 chiffres envoyé à {{email}} et choisissez un nouveau mot de passe.",
+    "placeholder_codigo": "Code à 8 chiffres",
+    "placeholder_nova": "Nouveau mot de passe",
+    "placeholder_confirmar": "Confirmer le mot de passe",
+    "a_guardar": "Vérification…",
+    "botao_atualizar": "Modifier le mot de passe",
+    "alertas": {
+      "email_nao_identificado": "Retournez à l’écran de connexion et saisissez votre adresse e-mail.",
+      "codigo_invalido": "Saisissez les 8 chiffres du code reçu.",
+      "minimo_caracteres": "Le mot de passe doit comporter au moins 6 caractères.",
+      "nao_coincidem": "Les mots de passe ne correspondent pas.",
+      "atualizada": "Mot de passe mis à jour",
+      "erro_codigo": "Le code est invalide ou a expiré. Demandez un nouveau code.",
+      "erro_atualizar": "Impossible de mettre à jour le mot de passe. Réessayez."
+    }
+  },
   "login": {
+    "esqueceu_senha": "Mot de passe oublié ?",
     "entrar": "Se connecter",
     "acesse_conta": "Accédez à votre compte avec votre e-mail et votre mot de passe.",
     "email": "E-mail",
@@ -19,6 +90,11 @@
     "nao_tem_conta": "Vous n'avez pas de compte ? ",
     "retornar": "Retourner.",
     "alertas": {
+      "atencao": "Attention",
+      "digite_email_recuperacao": "Saisissez votre adresse e-mail pour recevoir un code de récupération.",
+      "email_enviado": "Code envoyé",
+      "verifique_caixa_entrada": "Nous vous avons envoyé un code à 8 chiffres par e-mail.",
+      "erro_recuperar": "Impossible d’envoyer le code. Réessayez.",
       "erro": "Erreur",
       "preencha_campos": "Veuillez remplir tous les champs.",
       "usuario_nao_encontrado": "Utilisateur introuvable.",
@@ -126,7 +202,10 @@
       "pedreiro": "Maçon",
       "pintura": "Peinture",
       "programacao": "Web Design et Programmation",
-      "outros": "Autres"
+      "outros": "Autres",
+      "artesanato": "Artisanat",
+      "limpeza": "Nettoyage",
+      "mercado_talho": "Épicerie ou boucherie"
     },
     "alertas": {
       "permissao_necessaria": "Autorisation requise",
@@ -192,14 +271,23 @@
       "tente_novamente": "Veuillez réessayer.",
       "erro_titulo": "Erreur",
       "impossivel_abrir_link": "Impossible d'ouvrir le lien fourni.",
-      "link_invalido": "Le lien inséré n'est pas valide."
+      "link_invalido": "Le lien inséré n'est pas valide.",
+      "erro_sair": "Impossible de vous déconnecter. Réessayez.",
+      "cliente_para_avaliar": "Connectez-vous comme client pour laisser un avis.",
+      "avaliar_proprio": "Vous ne pouvez pas évaluer votre propre profil.",
+      "entrar_para_mensagem": "Connectez-vous pour envoyer un message.",
+      "profissional_nao_identificado": "Impossible d’identifier le professionnel.",
+      "mensagem_propria": "Vous ne pouvez pas vous envoyer de messages."
     },
     "modal": {
       "quantas_estrelas": "Combien d'étoiles souhaitez-vous donner ?",
       "escreva_comentario": "Écrire un commentaire",
       "placeholder_experiencia": "Racontez-nous votre expérience avec ce professionnel...",
       "submeter_btn": "Soumettre l'évaluation"
-    }
+    },
+    "localizacao_vazia": "Localisation non renseignée",
+    "descricao_vazia": "Ce professionnel n’a pas encore ajouté de description.",
+    "campo_vazio": "Non renseigné"
   },
   "editar_perfil": {
     "aba_titulo": "Modifier le Profil",
@@ -240,7 +328,10 @@
       "pedreiro": "Maçon",
       "pintura": "Peinture",
       "programacao": "Web Design et Programmation",
-      "outros": "Autres"
+      "outros": "Autres",
+      "artesanato": "Artisanat",
+      "limpeza": "Nettoyage",
+      "mercado_talho": "Épicerie ou boucherie"
     },
     "url_site": "URL du site",
     "redes_sociais": "Réseaux Sociaux",
@@ -369,7 +460,11 @@
       "pedreiro": "Maçon",
       "pintura": "Peinture",
       "programacao": "Web Design et Programmation",
-      "outros": "Autres"
+      "outros": "Autres",
+      "artesanato": "Artisanat",
+      "limpeza": "Nettoyage",
+      "organizacao": "Organisation d'Événements",
+      "mercado_talho": "Épicerie ou boucherie"
     },
     "idiomas": {
       "en": "Anglais",
@@ -387,6 +482,17 @@
     "abas_cliente": {
       "explorar": "Explorer",
       "minha_conta": "Mon Compte"
+    },
+    "alertas": {
+      "confirmar_sair": "Voulez-vous quitter l’application ?",
+      "erro_bloquear": "Impossible de verrouiller l’application. Réessayez."
     }
+  },
+  "abas_cliente": {
+    "explorar": "Explorer",
+    "minha_conta": "Mon compte"
+  },
+  "comum": {
+    "voltar": "Retour"
   }
 }

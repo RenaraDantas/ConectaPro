@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "संदेश",
+    "aba_editar": "प्रोफ़ाइल संपादित करें",
+    "titulo": "मेरे संदेश",
+    "subtitulo": "आपके ग्राहकों के साथ बातचीत",
+    "carregando": "बातचीत लोड हो रही है…",
+    "erro_carregar": "बातचीत लोड नहीं हो सकी।",
+    "tentar_novamente": "फिर से कोशिश करें",
+    "sem_conversas": "अभी कोई बातचीत नहीं है",
+    "descricao_vazia": "आपके ग्राहकों के संदेश यहाँ दिखाई देंगे।",
+    "fotografia": "फ़ोटो",
+    "sem_mensagens": "अभी कोई संदेश नहीं है।",
+    "conversa": "बातचीत",
+    "cliente": "ग्राहक",
+    "profissional": "पेशेवर",
+    "carregando_conversa": "बातचीत लोड हो रही है…",
+    "erro_abrir": "यह बातचीत नहीं खुल सकी।",
+    "escreva": "संदेश लिखें…",
+    "primeira_mensagem": "पहला संदेश भेजें!",
+    "erro_enviar": "संदेश नहीं भेजा जा सका।",
+    "acesso_fotos": "चित्र भेजने के लिए फ़ोटो का ऐक्सेस दें।",
+    "formato": "JPG, PNG या WebP फ़ोटो चुनें।",
+    "tamanho": "5 MB तक की फ़ोटो चुनें।",
+    "erro_enviar_foto": "फ़ोटो नहीं भेजी जा सकी।",
+    "erro_abrir_foto": "फ़ोटो नहीं खोली जा सकी।",
+    "erro_carregar_foto": "फ़ोटो लोड नहीं हो सकी।",
+    "ampliar_foto": "फ़ोटो बड़ी करें",
+    "fechar_foto": "फ़ोटो बंद करें"
+  },
+  "biometria": {
+    "entrar_senha": "जारी रखने के लिए अपने पासवर्ड से साइन इन करें।",
+    "conta_diferente": "अलग खाता",
+    "indisponivel": "बायोमेट्रिक सुविधा उपलब्ध नहीं है",
+    "configurar": "डिवाइस की सेटिंग में फ़िंगरप्रिंट या चेहरे की पहचान सेट करें।",
+    "falha": "आपकी पहचान की पुष्टि नहीं हो सकी।",
+    "ativar_pergunta": "बायोमेट्रिक सत्यापन चालू करें?",
+    "ativar_descricao": "ConectaPro खोलने के लिए फ़िंगरप्रिंट या चेहरे की पहचान का इस्तेमाल करें।",
+    "agora_nao": "अभी नहीं",
+    "ativar": "बायोमेट्रिक सुविधा चालू करें",
+    "ativada": "बायोमेट्रिक सुविधा चालू है",
+    "falha_ativar": "बायोमेट्रिक सुविधा चालू नहीं हो सकी। फिर से कोशिश करें।",
+    "conta_nao_identificada": "खाते की पहचान नहीं हो सकी।",
+    "falha_escolha": "आपकी पसंद सेव नहीं हो सकी। फिर से कोशिश करें।",
+    "falha_seguranca": "सेशन की सुरक्षा की जाँच नहीं हो सकी।",
+    "bloqueio_temporario": "ConectaPro का ऐक्सेस कुछ समय के लिए बंद है। फिर से कोशिश करने के लिए ऐप दोबारा खोलें।",
+    "verificar_sessao": "सेशन की जाँच हो रही है…",
+    "sair": "साइन आउट करें",
+    "desativada": "बायोमेट्रिक सुविधा बंद है",
+    "autenticar": "ConectaPro में पहचान की पुष्टि करें",
+    "cancelar": "रद्द करें",
+    "codigo_dispositivo": "डिवाइस का पासकोड इस्तेमाल करें"
+  },
   "select_language": "अपनी भाषा चुनें",
   "landing": {
     "frase_animada": "आपकी भाषा में सही पेशेवर।",
@@ -10,7 +62,26 @@
     "ja_tem_conta": "क्या आपके पास पहले से एक खाता है? ",
     "entre_aqui": "यहाँ लॉग इन करें।"
   },
+  "nova_senha": {
+    "titulo": "पासवर्ड रीसेट करें",
+    "subtitulo_codigo": "{{email}} पर भेजा गया 8 अंकों का कोड दर्ज करें और नया पासवर्ड चुनें।",
+    "placeholder_codigo": "8 अंकों का कोड",
+    "placeholder_nova": "नया पासवर्ड",
+    "placeholder_confirmar": "पासवर्ड की पुष्टि करें",
+    "a_guardar": "जाँच हो रही है…",
+    "botao_atualizar": "पासवर्ड बदलें",
+    "alertas": {
+      "email_nao_identificado": "लॉगिन स्क्रीन पर वापस जाएँ और अपना ईमेल पता दर्ज करें।",
+      "codigo_invalido": "प्राप्त कोड के सभी 8 अंक दर्ज करें।",
+      "minimo_caracteres": "पासवर्ड में कम से कम 6 वर्ण होने चाहिए।",
+      "nao_coincidem": "पासवर्ड मेल नहीं खाते।",
+      "atualizada": "पासवर्ड अपडेट हो गया",
+      "erro_codigo": "कोड अमान्य है या उसकी समय-सीमा समाप्त हो गई है। नया कोड माँगें।",
+      "erro_atualizar": "पासवर्ड अपडेट नहीं हो सका। फिर से कोशिश करें।"
+    }
+  },
   "login": {
+    "esqueceu_senha": "पासवर्ड भूल गए?",
     "entrar": "लॉग इन करें",
     "acesse_conta": "ईमेल और पासवर्ड के साथ अपने खाते में लॉग इन करें।",
     "email": "ईमेल",
@@ -19,6 +90,11 @@
     "nao_tem_conta": "खाता नहीं है? ",
     "retornar": "वापस जाएँ।",
     "alertas": {
+      "atencao": "ध्यान दें",
+      "digite_email_recuperacao": "रिकवरी कोड पाने के लिए अपना ईमेल पता दर्ज करें।",
+      "email_enviado": "कोड भेज दिया गया",
+      "verifique_caixa_entrada": "हमने आपके ईमेल पर 8 अंकों का कोड भेजा है।",
+      "erro_recuperar": "कोड नहीं भेजा जा सका। फिर से कोशिश करें।",
       "erro": "त्रुटि",
       "preencha_campos": "कृपया सभी फ़ील्ड भरें।",
       "usuario_nao_encontrado": "उपयोगकर्ता नहीं मिला।",
@@ -126,7 +202,10 @@
       "pedreiro": "राजमिस्त्री",
       "pintura": "पेंटिंग",
       "programacao": "वेब डिजाइन और प्रोग्रामिंग",
-      "outros": "अन्य"
+      "outros": "अन्य",
+      "artesanato": "हस्तशिल्प",
+      "limpeza": "सफाई",
+      "mercado_talho": "किराना या मांस की दुकान"
     },
     "alertas": {
       "permissao_necessaria": "अनुमति आवश्यक है",
@@ -192,14 +271,23 @@
       "tente_novamente": "कृपया पुनः प्रयास करें।",
       "erro_titulo": "त्रुटि",
       "impossivel_abrir_link": "दिए गए लिंक को खोलना संभव नहीं हुआ।",
-      "link_invalido": "दर्ज किया गया लिंक अमान्य है।"
+      "link_invalido": "दर्ज किया गया लिंक अमान्य है।",
+      "erro_sair": "साइन आउट नहीं हो सका। फिर से कोशिश करें।",
+      "cliente_para_avaliar": "समीक्षा देने के लिए ग्राहक के रूप में साइन इन करें।",
+      "avaliar_proprio": "आप अपनी प्रोफ़ाइल की समीक्षा नहीं कर सकते।",
+      "entrar_para_mensagem": "संदेश भेजने के लिए साइन इन करें।",
+      "profissional_nao_identificado": "पेशेवर की पहचान नहीं हो सकी।",
+      "mensagem_propria": "आप खुद को संदेश नहीं भेज सकते।"
     },
     "modal": {
       "quantas_estrelas": "आप कितने स्टार देना चाहते हैं?",
       "escreva_comentario": "एक टिप्पणी लिखें",
       "placeholder_experiencia": "इस पेशेवर के साथ अपने अनुभव के बारे में हमें बताएं...",
       "submeter_btn": "समीक्षा सबमिट करें"
-    }
+    },
+    "localizacao_vazia": "स्थान नहीं दिया गया है",
+    "descricao_vazia": "इस पेशेवर ने अभी तक विवरण नहीं जोड़ा है।",
+    "campo_vazio": "नहीं दिया गया"
   },
   "editar_perfil": {
     "aba_titulo": "प्रोफ़ाइल संपादित करें",
@@ -240,7 +328,10 @@
       "pedreiro": "राजमिस्त्री",
       "pintura": "पेंटिंग",
       "programacao": "वेब डिजाइन और प्रोग्रामिंग",
-      "outros": "अन्य"
+      "outros": "अन्य",
+      "artesanato": "हस्तशिल्प",
+      "limpeza": "सफाई",
+      "mercado_talho": "किराना या मांस की दुकान"
     },
     "url_site": "वेबसाइट URL",
     "redes_sociais": "सोशल मीडिया",
@@ -369,7 +460,11 @@
       "pedreiro": "राजमिस्त्री",
       "pintura": "पेंटिंग",
       "programacao": "वेब डिजाइन और प्रोग्रामिंग",
-      "outros": "अन्य"
+      "outros": "अन्य",
+      "artesanato": "हस्तशिल्प",
+      "limpeza": "सफाई",
+      "organizacao": "इवेंट का आयोजन",
+      "mercado_talho": "किराना या मांस की दुकान"
     },
     "idiomas": {
       "en": "अंग्रेज़ी",
@@ -387,6 +482,17 @@
     "abas_cliente": {
       "explorar": "खोजें",
       "minha_conta": "मेरा खाता"
+    },
+    "alertas": {
+      "confirmar_sair": "क्या आप ऐप से बाहर निकलना चाहते हैं?",
+      "erro_bloquear": "ऐप लॉक नहीं हो सका। फिर से कोशिश करें।"
     }
+  },
+  "abas_cliente": {
+    "explorar": "खोजें",
+    "minha_conta": "मेरा खाता"
+  },
+  "comum": {
+    "voltar": "वापस"
   }
 }

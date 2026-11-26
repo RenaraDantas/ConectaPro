@@ -1,11 +1,12 @@
 import { Feather } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { Link, router } from "expo-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
   Image,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -17,7 +18,10 @@ import {
 import CountryPicker, { Country, CountryCode, getCountryName } from "react-native-country-picker-modal";
 import { Button } from "../components/button";
 import { Input } from "../components/input";
+import { PrivacyNotice, PrivacyNoticeLink } from "../components/privacyNotice";
+import { PRIVACY_NOTICE_LANGUAGE, PRIVACY_NOTICE_VERSION } from "../utils/privacyNotice";
 import { supabase } from "../services/supabase";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Cadastro() {
   const { i18n, t } = useTranslation();
@@ -64,6 +68,8 @@ export default function Cadastro() {
 
   const [loadingLocation, setLoadingLocation] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [avisoVisivel, setAvisoVisivel] = useState(false);
+  const cadastroEmCurso = useRef(false);
 
   async function handleBuscarLocalizacao() {
     if (endereco.trim() !== "") return;
@@ -120,7 +126,9 @@ export default function Cadastro() {
     setNacVisible(false);
   };
 
-  async function handleSignUp() {
+  function handleSignUp() {
+    if (cadastroEmCurso.current) return;
+
     if (!nome.trim()) {
       return Alert.alert(t('cadastro_user.alertas.campo_obrigatorio'),
         t('cadastro_user.alertas.preencha_nome'));
@@ -146,12 +154,27 @@ export default function Cadastro() {
         t('cadastro_user.alertas.senhas_incoerentes'));
     }
 
+    Keyboard.dismiss();
+    setAvisoVisivel(true);
+  }
+
+  async function criarConta() {
+    if (cadastroEmCurso.current) return;
+    cadastroEmCurso.current = true;
+    setAvisoVisivel(false);
+
     try {
       setLoading(true);
 
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email: email.trim(),
-        password: password,
+        password,
+        options: {
+          data: {
+            privacy_notice_version: PRIVACY_NOTICE_VERSION,
+            privacy_notice_language: PRIVACY_NOTICE_LANGUAGE,
+          },
+        },
       });
 
       if (authError) throw authError;
@@ -178,14 +201,10 @@ export default function Cadastro() {
         throw new Error(`${t('cadastro_user.alertas.erro_tabela')} ${dbError.message} (Código: ${dbError.code})`);
       }
 
-      Alert.alert(t('cadastro_user.alertas.sucesso'), t('cadastro_user.alertas.conta_criada'), [
-        {
-          text: "OK",
-          onPress: () => {
-            router.replace("/(tabs)/feed");
-          }
-        }
-      ]);
+      router.replace({
+        pathname: "/(tabs)/feed",
+        params: { solicitarBiometria: "true" },
+      });
 
     } catch (error: any) {
 
@@ -198,128 +217,140 @@ export default function Cadastro() {
           t('cadastro_user.alertas.email_associado')
         );
       } else {
-        Alert.alert(t('cadastro_user.alertas.erro_cadastrar'), error.message || t('cadastro_user.alertas.erro_tente_tarde'));
+        Alert.alert(t('cadastro_user.alertas.erro_cadastrar'), t('cadastro_user.alertas.erro_tente_tarde'));
       }
     } finally {
+      cadastroEmCurso.current = false;
       setLoading(false);
     }
   }
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.select({ ios: "padding", android: "height" })}
-    >
-      <ScrollView
-        contentContainerStyle={styles.scrollContainer}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }} edges={["top", "bottom"]}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.select({ ios: "padding", android: "height" })}
       >
-        <View style={styles.imageContainer}>
-          <Image
-            source={require("../assets/Cadastros.png")}
-            style={styles.logoCadastro}
-            resizeMode="contain"
-          />
-        </View>
-
-        <Text style={styles.title}>{t('cadastro_user.titulo')}</Text>
-        <Text style={styles.subtittle}>
-          {t('cadastro_user.subtitulo')}
-        </Text>
-
-        <View style={styles.form}>
-          <Input icon="user" placeholder={t('cadastro_user.nome_completo')} onChangeText={setNome} value={nome} />
-
-          <Input
-            placeholder={t('cadastro_user.telefone')}
-            keyboardType="numeric"
-            onChangeText={setTelefone}
-            value={telefone}
-            onFocus={() => {
-              if (!callingCode) setTelVisible(true);
-            }}
-            leftComponent={
-              <View style={styles.countryPickerContainer}>
-                <Feather name="phone" size={22} color="#2c72a8" style={styles.defaultIcon} />
-
-                <CountryPicker
-                  key={`tel-${currentLanguage}`}
-                  countryCode={telCountryCode}
-                  withFilter
-                  withFlag={false}
-                  withCallingCode
-                  onSelect={onSelectTelefone}
-                  visible={telVisible}
-                  translation={currentLanguage}
-                  onClose={() => setTelVisible(false)}
-                  containerButtonStyle={{ display: "none" }}
-                />
-
-                {callingCode && (
-                  <>
-                    <Pressable onPress={() => setTelVisible(true)}>
-                      <Text style={styles.callingCodeText}>+{callingCode}</Text>
-                    </Pressable>
-                    <View style={styles.divider} />
-                  </>
-                )}
-              </View>
-            }
-          />
-
-          <Input icon="mail" placeholder={t('cadastro_user.email')}
-            keyboardType="email-address"
-            onChangeText={setEmail}
-            value={email}
-            autoCapitalize="none" />
-
-          <Pressable onPress={() => setNacVisible(true)}>
-            <View pointerEvents="none">
-              <Input
-                icon="globe"
-                placeholder={t('cadastro_user.nacionalidade')}
-                value={nacionalidade}
-                editable={false}
-              />
-            </View>
-            <CountryPicker
-              key={`nac-${currentLanguage}`}
-              countryCode={nacCountryCode}
-              withFilter
-              withFlag={false}
-              onSelect={onSelectNacionalidade}
-              visible={nacVisible}
-              translation={currentLanguage}
-              onClose={() => setNacVisible(false)}
-              containerButtonStyle={{ display: "none" }}
+        <ScrollView
+          contentContainerStyle={styles.scrollContainer}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.imageContainer}>
+            <Image
+              source={require("../assets/Cadastros.png")}
+              style={styles.logoCadastro}
+              resizeMode="contain"
             />
-          </Pressable>
+          </View>
 
-          <Input
-            icon="map-pin"
-            placeholder={loadingLocation ? t('cadastro_user.buscando_localizacao') : t('cadastro_user.endereco')}
-            onChangeText={setEndereco}
-            value={endereco}
-            onFocus={handleBuscarLocalizacao}
-            editable={!loadingLocation}
-          />
+          <Text style={styles.title}>{t('cadastro_user.titulo')}</Text>
+          <Text style={styles.subtittle}>
+            {t('cadastro_user.subtitulo')}
+          </Text>
 
-          <Input icon="lock" placeholder={t('cadastro_user.criar_senha')} secureTextEntry onChangeText={setPassword} value={password} autoCapitalize="none" />
+          <PrivacyNoticeLink />
 
-          <Input icon="lock" placeholder={t('cadastro_user.confirmar_senha')} secureTextEntry onChangeText={setConfirmPassword} value={confirmPassword} autoCapitalize="none" />
+          <View style={styles.form}>
+            <Input icon="user" placeholder={t('cadastro_user.nome_completo')} onChangeText={setNome} value={nome} />
 
-          <Button label={loading ? t('cadastro_user.criando_conta') : t('cadastro_user.criar_conta_btn')} onPress={handleSignUp} disabled={loading} />
-        </View>
+            <Input
+              placeholder={t('cadastro_user.telefone')}
+              keyboardType="numeric"
+              onChangeText={setTelefone}
+              value={telefone}
+              onFocus={() => {
+                if (!callingCode) setTelVisible(true);
+              }}
+              leftComponent={
+                <View style={styles.countryPickerContainer}>
+                  <Feather name="phone" size={22} color="#2c72a8" style={styles.defaultIcon} />
 
-        <Text style={styles.footerText}>
-          {t('cadastro_user.ja_tem_conta')}{" "}
-          <Link href="/login" style={styles.footerLink}>
-            {t('cadastro_user.entre_aqui')}
-          </Link>
-        </Text>
-      </ScrollView>
-    </KeyboardAvoidingView>
+                  <CountryPicker
+                    key={`tel-${currentLanguage}`}
+                    countryCode={telCountryCode}
+                    withFilter
+                    withFlag={false}
+                    withCallingCode
+                    onSelect={onSelectTelefone}
+                    visible={telVisible}
+                    translation={currentLanguage}
+                    onClose={() => setTelVisible(false)}
+                    containerButtonStyle={{ display: "none" }}
+                  />
+
+                  {callingCode && (
+                    <>
+                      <Pressable onPress={() => setTelVisible(true)}>
+                        <Text style={styles.callingCodeText}>+{callingCode}</Text>
+                      </Pressable>
+                      <View style={styles.divider} />
+                    </>
+                  )}
+                </View>
+              }
+            />
+
+            <Input icon="mail" placeholder={t('cadastro_user.email')}
+              keyboardType="email-address"
+              onChangeText={setEmail}
+              value={email}
+              autoCapitalize="none" />
+
+            <Pressable onPress={() => setNacVisible(true)}>
+              <View pointerEvents="none">
+                <Input
+                  icon="globe"
+                  placeholder={t('cadastro_user.nacionalidade')}
+                  value={nacionalidade}
+                  editable={false}
+                />
+              </View>
+              <CountryPicker
+                key={`nac-${currentLanguage}`}
+                countryCode={nacCountryCode}
+                withFilter
+                withFlag={false}
+                onSelect={onSelectNacionalidade}
+                visible={nacVisible}
+                translation={currentLanguage}
+                onClose={() => setNacVisible(false)}
+                containerButtonStyle={{ display: "none" }}
+              />
+            </Pressable>
+
+            <Input
+              icon="map-pin"
+              placeholder={loadingLocation ? t('cadastro_user.buscando_localizacao') : t('cadastro_user.endereco')}
+              onChangeText={setEndereco}
+              value={endereco}
+              onFocus={handleBuscarLocalizacao}
+              editable={!loadingLocation}
+            />
+
+            <Input icon="lock" placeholder={t('cadastro_user.criar_senha')} secureTextEntry onChangeText={setPassword} value={password} autoCapitalize="none" />
+
+            <Input icon="lock" placeholder={t('cadastro_user.confirmar_senha')} secureTextEntry onChangeText={setConfirmPassword} value={confirmPassword} autoCapitalize="none" />
+
+            <Button label={loading ? t('cadastro_user.criando_conta') : t('cadastro_user.criar_conta_btn')} onPress={handleSignUp} disabled={loading} />
+          </View>
+
+          <Text style={styles.footerText}>
+            {t('cadastro_user.ja_tem_conta')}{" "}
+            <Link href="/login" style={styles.footerLink}>
+              {t('cadastro_user.entre_aqui')}
+            </Link>
+          </Text>
+        </ScrollView>
+      </KeyboardAvoidingView>
+      {avisoVisivel && (
+        <PrivacyNotice
+          visible={avisoVisivel}
+          onClose={() => setAvisoVisivel(false)}
+          onConfirm={criarConta}
+        />
+      )}
+    </SafeAreaView>
   );
 }
 
@@ -333,11 +364,6 @@ const styles = StyleSheet.create({
   imageContainer: {
     alignItems: "center",
     justifyContent: "center",
-  },
-  container: {
-    flex: 1,
-    backgroundColor: "#fdfdfd",
-    padding: 32,
   },
   logoCadastro: {
     width: 330,
@@ -356,37 +382,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 16,
     marginBottom: 10,
-  },
-  checkboxContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 32,
-    marginTop: 20,
-    marginBottom: 10,
-  },
-  checkboxRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  checkboxBase: {
-    width: 20,
-    height: 20,
-    borderWidth: 2,
-    borderColor: "#ccc",
-    borderRadius: 4,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#fff",
-  },
-  checkboxChecked: {
-    backgroundColor: "#2c72a8",
-    borderColor: "#2c72a8",
-  },
-  checkboxLabel: {
-    fontSize: 16,
-    color: "#585860",
-    fontWeight: "500",
   },
   countryPickerContainer: {
     flexDirection: "row",

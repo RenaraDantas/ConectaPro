@@ -1,19 +1,22 @@
 import { Feather } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function TabsProfLayout() {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   const estiloBarraPadrao = {
     backgroundColor: "#ffffff",
     borderTopWidth: 1,
     borderTopColor: "#e2e8f0",
-    height: Platform.OS === "android" ? 75 : 65,
-    paddingBottom: Platform.OS === "android" ? 14 : 8,
+
+    height: 60 + insets.bottom,
+    paddingBottom: Math.max(insets.bottom, 10),
     paddingTop: 8,
-    width: "100%",
+
+    width: "100%" as const,
   };
 
   return (
@@ -29,16 +32,53 @@ export default function TabsProfLayout() {
         },
       }}
     >
+      {/* Aba Meu Perfil */}
       <Tabs.Screen
-        name="perfilProfissional"
+        name="perfilProf"
         options={{
-          title: t('perfil_prof.meu_perfil', { defaultValue: 'Meu Perfil' }),
+          title: t("perfil_prof.meu_perfil", {
+            defaultValue: "Meu Perfil",
+          }),
           tabBarIcon: ({ color, size }) => (
-            <Feather name="user" size={size} color={color as string} />
+            <Feather
+              name="user"
+              size={size}
+              color={color as string}
+            />
           ),
-          tabBarStyle: { ...estiloBarraPadrao, display: "flex" }
         }}
       />
+
+      {/* Nova aba Mensagens */}
+      <Tabs.Screen
+        name="mensagens"
+        options={{
+          title: t("chat.aba_mensagens"),
+          tabBarIcon: ({ color, size }) => (
+            <Feather
+              name="message-circle"
+              size={size}
+              color={color as string}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="editarPerfilProf"
+        options={{
+          title: t("chat.aba_editar"),
+          tabBarIcon: ({ color, size }) => (
+            <Feather
+              name="edit"
+              size={size}
+              color={color as string}
+            />
+          ),
+        }}
+      />
+
+
     </Tabs>
   );
 }

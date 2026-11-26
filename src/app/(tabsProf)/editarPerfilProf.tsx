@@ -1,16 +1,18 @@
+import { identificarArea, traduzirArea } from "../../utils/areasAtuacao";
 import { Feather } from "@expo/vector-icons";
 import { Buffer } from "buffer";
 import * as FileSystem from "expo-file-system/legacy";
 import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
-import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Alert,
   Dimensions,
   Image,
+  Keyboard,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -18,26 +20,39 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
-import { Button } from "../components/button";
-import { Input } from "../components/input";
-import { supabase } from "../services/supabase";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Button } from "../../components/button";
+import { Input } from "../../components/input";
+import { supabase } from "../../services/supabase";
+
+import { StatusBar } from "expo-status-bar";
 
 export default function EditarPerfil() {
   const { t } = useTranslation();
+  const [ecraAtivo, setEcrãAtivo] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      setEcrãAtivo(true);
+
+      return () => {
+        setEcrãAtivo(false);
+      };
+    }, [])
+  );
+  
   const params = useLocalSearchParams();
-  const idUsuario = params.idUsuario as string;
 
   const [loading, setLoading] = useState(true);
   const [nome, setNome] = useState((params.nome as string) || "");
   const [nomeEmpresa, setNomeEmpresa] = useState((params.nomeEmpresa as string) || "");
   const [telefone, setTelefone] = useState((params.telefone as string) || "");
-  const [sugestoesFiltradas, setSugestoesFiltradas] = useState<{ label: string; value: string }[]>([])
 
   const listaAreasAtuacao = [
     { label: t('editar_perfil.lista_areas.advogado'), value: "Advogado" },
+     { label: t('editar_perfil.lista_areas.artesanato'), value: "Artesanato" },
     { label: t('editar_perfil.lista_areas.assistencia_tecnica'), value: "Assistência Técnica" },
     { label: t('editar_perfil.lista_areas.cuidadora_crianca'), value: "Babá" },
     { label: t('editar_perfil.lista_areas.aulas_privadas'), value: "Explicações" },
@@ -57,6 +72,7 @@ export default function EditarPerfil() {
     { label: t('editar_perfil.lista_areas.fotografia'), value: "Fotografia" },
     { label: t('editar_perfil.lista_areas.jardinagem'), value: "Jardinagem" },
     { label: t('editar_perfil.lista_areas.limpeza'), value: "Limpeza" },
+     { label: t('editar_perfil.lista_areas.mercado_talho'), value: "Mercado/Talho" },
     { label: t('editar_perfil.lista_areas.montagem_moveis'), value: "Montagem de Móveis" },
     { label: t('editar_perfil.lista_areas.mudancas'), value: "Mudanças" },
     { label: t('editar_perfil.lista_areas.organizacao_eventos'), value: "Organização de Eventos" },
@@ -71,10 +87,9 @@ export default function EditarPerfil() {
   const [postcode, setPostcode] = useState("");
   const [loadingLocation, setLoadingLocation] = useState(false);
 
-  const [textoBuscaIdioma, setTextoBuscaIdioma] = useState("");
-  const [sugestoesIdiomasFiltradas, setSugestoesIdiomasFiltradas] = useState<{ label: string; value: string }[]>([]);
+  const [listaIdiomasAberta, setListaIdiomasAberta] = useState(false);
+  const [listaAreaAberta, setListaAreaAberta] = useState(false);
 
-  const containerIdiomaRef = useRef<any>(null)
   const contentScrollRef = useRef<any>(null);
 
   const [idiomasSelecionados, setIdiomasSelecionados] = useState<string[]>([]);
@@ -94,16 +109,6 @@ export default function EditarPerfil() {
     { label: "اردو", value: "اردو" },
   ];
 
-  const rolarParaInput = (posicaoY: number) => {
-    if (contentScrollRef.current) {
-      setTimeout(() => {
-        (contentScrollRef.current as any).scrollTo({
-          y: posicaoY - 200,
-          animated: true,
-        });
-      }, 200);
-    }
-  };
 
   const [areaDeAtuacao, setAreaDeAtuacao] = useState((params.areaDeAtuacao as string) || "");
   const [tipoAtendimento, setTipoAtendimento] = useState<"domicilio" | "estabelecimento" | "ambos">(
@@ -136,7 +141,7 @@ export default function EditarPerfil() {
           return router.replace("./landing.tsx");
         }
         const { data, error } = await supabase
-          .from('profissionais') 
+          .from('profissionais')
           .select('*')
           .eq('id', uuidLogado)
           .single();
@@ -393,10 +398,7 @@ export default function EditarPerfil() {
         {
           text: "OK",
           onPress: () => {
-            router.replace({
-              pathname: "/perfilProfissional",
-              params: { idUsuario: uuidLogado }
-            });
+            router.replace("/(tabsProf)/perfilProf");
           },
         },
       ]);
@@ -404,7 +406,7 @@ export default function EditarPerfil() {
       console.error("ERRO NO PROCESSO DE SALVAMENTO:", error.message);
       Alert.alert(
         t('editar_perfil.alertas.erro_salvar'),
-        error.message || t('editar_perfil.alertas.tente_novamente'));
+        t('editar_perfil.alertas.tente_novamente'));
     } finally {
       setLoading(false);
     }
@@ -416,29 +418,37 @@ export default function EditarPerfil() {
 
       const { data: sessionData } = await supabase.auth.getSession();
       const uuidLogado = sessionData?.session?.user?.id;
+
       if (!uuidLogado) {
         throw new Error(t('editar_perfil.alertas.sessao_expirada'));
       }
-      const { error: authError } = await supabase.auth.signOut();
-      if (authError) throw authError;
 
       const { error: dbError } = await supabase
         .from("profissionais")
         .delete()
         .eq("id", uuidLogado);
+
       if (dbError) throw dbError;
+
+      const { error: authError } = await supabase.auth.signOut();
+      if (authError) throw authError;
 
       Alert.alert(
         t('editar_perfil.alertas.conta_eliminada'),
-        t('editar_perfil.alertas.sucesso_excluir'));
-
-      router.replace("./landing.tsx");
+        t('editar_perfil.alertas.sucesso_excluir'),
+        [
+          {
+            text: "OK",
+            onPress: () => router.replace("/landing" as any),
+          },
+        ]
+      );
 
     } catch (err: any) {
       console.error("Erro ao excluir conta:", err.message);
       Alert.alert(
         t('editar_perfil.alertas.erro_processar'),
-        err.message || t('editar_perfil.alertas.tente_mais_tarde'));
+        t('editar_perfil.alertas.tente_mais_tarde'));
     } finally {
       setLoading(false);
     }
@@ -454,321 +464,363 @@ export default function EditarPerfil() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.select({ ios: "padding", android: "height" })}
-    >
-      <ScrollView
-        ref={contentScrollRef}
-        contentContainerStyle={styles.scrollContainer}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }} edges={["top", "bottom"]}>
+      {ecraAtivo && <StatusBar hidden={false} style="dark" />}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.select({ ios: "padding", android: "height" })}
       >
-        <Text style={styles.title}>{t('editar_perfil.titulo')}</Text>
+        <ScrollView
+          ref={contentScrollRef}
+          contentContainerStyle={styles.scrollContainer}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={styles.title}>{t('editar_perfil.titulo')}</Text>
 
-        <View style={styles.imageEditSection}>
-          <Image
-            source={{ uri: imageUri || "https://unsplash.com" }}
-            style={styles.avatar}
-          />
-          <Pressable style={styles.changeImageBtn} onPress={pickImage}>
-            <Feather name="camera" size={16} color="#fff" />
-            <Text style={styles.changeImageText}>{t('editar_perfil.alterar_logo')}</Text>
-          </Pressable>
-        </View>
-
-        <View style={styles.form}>
-          <Input icon="user" placeholder={t('editar_perfil.nome_completo')} value={nome} onChangeText={setNome} />
-          <Input icon="briefcase" placeholder={t('editar_perfil.nome_empresa')} value={nomeEmpresa} onChangeText={setNomeEmpresa} />
-          <Input icon="phone" placeholder={t('editar_perfil.telefone')} value={telefone} onChangeText={setTelefone} keyboardType="phone-pad" />
-
-          <View style={{ width: "100%" }}>
-            <Input
-              leftComponent={
-                <Pressable
-                  onPress={handleBuscarLocalizacao}
-                  disabled={loadingLocation}
-                  style={{ paddingLeft: 12, paddingRight: 4, justifyContent: "center", alignItems: "center" }}
-                >
-                  {loadingLocation ? (
-                    <ActivityIndicator size="small" color="#2c72a8" />
-                  ) : (
-                    <Feather name="navigation" size={20} color="#2c72a8" />
-                  )}
-                </Pressable>
-              }
-              placeholder={t('editar_perfil.placeholder_rua')}
-              value={rua}
-              onChangeText={setRua}
+          <View style={styles.imageEditSection}>
+            <Image
+              source={{ uri: imageUri || "https://unsplash.com" }}
+              style={styles.avatar}
             />
+            <Pressable style={styles.changeImageBtn} onPress={pickImage}>
+              <Feather name="camera" size={16} color="#fff" />
+              <Text style={styles.changeImageText}>{t('editar_perfil.alterar_logo')}</Text>
+            </Pressable>
           </View>
 
-          <Input
-            icon="map-pin"
-            placeholder={t('editar_perfil.placeholder_cidade')}
-            value={cidade}
-            onChangeText={setCidade}
-          />
+          <View style={styles.form}>
+            <Input icon="user" placeholder={t('editar_perfil.nome_completo')} value={nome} onChangeText={setNome} />
+            <Input icon="briefcase" placeholder={t('editar_perfil.nome_empresa')} value={nomeEmpresa} onChangeText={setNomeEmpresa} />
+            <Input icon="phone" placeholder={t('editar_perfil.telefone')} value={telefone} onChangeText={setTelefone} keyboardType="phone-pad" />
 
-          <Input
-            icon="map"
-            placeholder={t('editar_perfil.placeholder_postcode')}
-            value={postcode}
-            onChangeText={(txt) => setPostcode(txt.toUpperCase())}
-            autoCapitalize="characters"
-          />
-
-          <View
-            ref={containerIdiomaRef}
-            style={{ zIndex: 60, position: "relative", width: "100%" }}
-          >
-            <View style={styles.multiSelectInputContainerSimulado}>
-              <Feather name="globe" size={22} color="#2c72a8" style={styles.dropdownIconSimulado} />
-              <View style={styles.inputInternoWrapper}>
-
-                {idiomasSelecionados.map((idm) => {
-                  const idiomaLabel = listaIdiomas.find(l => l.value === idm)?.label || idm;
-                  return (
-                    <View key={idm} style={styles.selectedStyleDentro}>
-                      <Text style={styles.textSelectedStyleDentro} numberOfLines={1}>{idiomaLabel}</Text>
-                      <Pressable
-                        onPress={() => setIdiomasSelecionados(prev => prev.filter(i => i !== idm))}
-                        style={styles.closeButton}
-                      >
-                        <Feather name="x" size={13} color="#1e40af" />
-                      </Pressable>
-                    </View>
-                  );
-                })}
-
-                <TextInput
-                  style={styles.textInputNativoDentro}
-                  placeholder={idiomasSelecionados.length > 0 ? "" : t('editar_perfil.placeholder_idiomas')}
-                  value={textoBuscaIdioma}
-                  onFocus={() => {
-                    if (containerIdiomaRef.current && contentScrollRef.current) {
-                      containerIdiomaRef.current.measureLayout(
-                        contentScrollRef.current,
-                        (x: number, y: number) => {
-                          rolarParaInput(y);
-                        },
-                        (error: any) => console.log("Erro ao medir", error)
-                      );
-                    }
-                  }}
-                  onChangeText={(texto) => {
-                    setTextoBuscaIdioma(texto);
-                    if (texto.trim() === "") {
-                      setSugestoesIdiomasFiltradas([]);
-                    } else {
-                      const filtrados = listaIdiomas.filter(item =>
-                        item.label.toLowerCase().includes(texto.toLowerCase()) &&
-                        !idiomasSelecionados.includes(item.value)
-                      );
-                      setSugestoesIdiomasFiltradas(filtrados);
-                    }
-                  }}
-                />
-              </View>
-            </View>
-
-            {sugestoesIdiomasFiltradas.length > 0 && (
-              <View style={styles.caixaSugestoesFloating}>
-                <ScrollView keyboardShouldPersistTaps="handled" style={{ maxHeight: 200 }}>
-                  {sugestoesIdiomasFiltradas.map((item) => (
-                    <Pressable
-                      key={item.value}
-                      style={styles.itemSugestaoRow}
-                      onPress={() => {
-                        setIdiomasSelecionados(prev => [...prev, item.value]);
-                        setTextoBuscaIdioma("");
-                        setSugestoesIdiomasFiltradas([]);
-                      }}
-                    >
-                      <Text style={styles.itemSugestaoTexto}>{item.label}</Text>
-                    </Pressable>
-                  ))}
-                </ScrollView>
-              </View>
-            )}
-          </View>
-
-          <View style={{ zIndex: 50, position: "relative", width: "100%", marginTop: -15 }}>
-            <Input
-              icon="tool"
-              placeholder={t('editar_perfil.placeholder_profissao')}
-              value={areaDeAtuacao}
-              onChangeText={(texto) => {
-                setAreaDeAtuacao(texto);
-
-                if (texto.trim() === "") {
-                  setSugestoesFiltradas([]);
-                } else {
-                  const filtradas = listaAreasAtuacao.filter(item =>
-                    item.label.toLowerCase().includes(texto.toLowerCase())
-                  );
-                  setSugestoesFiltradas(filtradas);
-                }
-              }}
-            />
-
-            {sugestoesFiltradas.length > 0 && (
-              <View style={styles.caixaSugestoesFloating}>
-                <ScrollView keyboardShouldPersistTaps="handled" style={{ maxHeight: 180 }}>
-                  {sugestoesFiltradas.map((item) => (
-                    <Pressable
-                      key={item.value}
-                      style={styles.itemSugestaoRow}
-                      onPress={() => {
-                        setAreaDeAtuacao(item.label);
-                        setSugestoesFiltradas([]);
-                      }}
-                    >
-                      <Text style={styles.itemSugestaoTexto}>{item.label}</Text>
-                    </Pressable>
-                  ))}
-                </ScrollView>
-              </View>
-            )}
-          </View>
-
-          <Input icon="link" placeholder={t('editar_perfil.url_site')} value={siteUrl} onChangeText={setSiteUrl} autoCapitalize="none" />
-          <Input icon="hash" placeholder={t('editar_perfil.redes_sociais')} value={redesSociais} onChangeText={setRedesSociais} autoCapitalize="none" />
-
-          <Input
-            icon="align-left"
-            placeholder={t('editar_perfil.placeholder_sobre_mim')}
-            value={sobreMim}
-            onChangeText={setSobreMim}
-            multiline={true}
-            numberOfLines={4}
-            containerStyle={{ alignItems: 'flex-start', paddingTop: 12 }}
-            style={{ textAlignVertical: 'top' }}
-          />
-
-          <View style={styles.radioSection}>
-            <Text style={styles.radioSectionTitle}>{t('editar_perfil.tipo_atendimento')}</Text>
-            <View style={styles.radioContainer}>
-              <Pressable style={styles.radioRow} onPress={() => setTipoAtendimento("domicilio")}>
-                <View style={[styles.radioOuter, tipoAtendimento === "domicilio" && styles.radioOuterActive]}>
-                  {tipoAtendimento === "domicilio" && <View style={styles.radioInner} />}
-                </View>
-                <Text style={styles.radioLabel}>{t('editar_perfil.domicilio')}</Text>
-              </Pressable>
-
-              <Pressable style={styles.radioRow} onPress={() => setTipoAtendimento("estabelecimento")}>
-                <View style={[styles.radioOuter, tipoAtendimento === "estabelecimento" && styles.radioOuterActive]}>
-                  {tipoAtendimento === "estabelecimento" && <View style={styles.radioInner} />}
-                </View>
-                <Text style={styles.radioLabel}>{t('editar_perfil.estabelecimento')}</Text>
-              </Pressable>
-
-              <Pressable style={styles.radioRow} onPress={() => setTipoAtendimento("ambos")}>
-                <View style={[styles.radioOuter, tipoAtendimento === "ambos" && styles.radioOuterActive]}>
-                  {tipoAtendimento === "ambos" && <View style={styles.radioInner} />}
-                </View>
-                <Text style={styles.radioLabel}>{t('editar_perfil.ambos')}</Text>
-              </Pressable>
-            </View>
-          </View>
-
-          <View style={styles.galeriaEditSection}>
-            <Text style={styles.galeriaSectionTitle}>{t('editar_perfil.galeria_titulo')}</Text>
-            <Text style={styles.galeriaSectionSubtitle}>{t('editar_perfil.galeria_subtitulo')}.</Text>
-
-            <View style={styles.galeriaGrid}>
-              <Pressable style={styles.btnAdicionarFotoQuadrado} onPress={escolherMaisFotosGaleria}>
-                <Feather name="plus" size={28} color="#2c72a8" />
-                <Text style={styles.btnAdicionarFotoTexto}>{t('editar_perfil.adicionar')}</Text>
-              </Pressable>
-
-              {fotosNuvem.map((foto) => (
-                <View key={foto.id} style={styles.fotoQuadradoWrapper}>
-                  <Image source={{ uri: foto.imagem_url }} style={styles.fotoGaleriaItem} />
+            <View style={{ width: "100%" }}>
+              <Input
+                leftComponent={
                   <Pressable
-                    style={styles.btnRemoverFotoX}
-                    onPress={() => removerFotoDaGaleria({ id: foto.id, uri: foto.imagem_url })}
+                    onPress={handleBuscarLocalizacao}
+                    disabled={loadingLocation}
+                    style={{ paddingLeft: 12, paddingRight: 4, justifyContent: "center", alignItems: "center" }}
                   >
-                    <Feather name="x" size={12} color="#fff" />
+                    {loadingLocation ? (
+                      <ActivityIndicator size="small" color="#2c72a8" />
+                    ) : (
+                      <Feather name="navigation" size={20} color="#2c72a8" />
+                    )}
                   </Pressable>
-                </View>
-              ))}
-
-              {novasFotosLocais.map((uri, idx) => (
-                <View key={`local-${idx}`} style={styles.fotoQuadradoWrapper}>
-                  <Image source={{ uri: uri }} style={styles.fotoGaleriaItem} />
-                  <View style={styles.badgeNovaFoto}><Text style={styles.badgeText}>{t('editar_perfil.badge_nova')}</Text></View>
-                  <Pressable style={styles.btnRemoverFotoX} onPress={() => removerFotoDaGaleria({ uri: uri })}>
-                    <Feather name="x" size={12} color="#fff" />
-                  </Pressable>
-                </View>
-              ))}
+                }
+                placeholder={t('editar_perfil.placeholder_rua')}
+                value={rua}
+                onChangeText={setRua}
+              />
             </View>
-          </View>
 
-          <Button label={t('editar_perfil.salvar_alteracoes')} onPress={handleSalvarEdicao} />
+            <Input
+              icon="map-pin"
+              placeholder={t('editar_perfil.placeholder_cidade')}
+              value={cidade}
+              onChangeText={setCidade}
+            />
 
-          <Pressable
-            style={[styles.btnExcluirConta, loading && { opacity: 0.5 }]}
-            onPress={() => setModalExcluirVisivel(true)}
-            disabled={loading}
-          >
-            <Feather name="trash-2" size={16} color="#ef4444" />
-            <Text style={styles.btnExcluirContaText}>{t('editar_perfil.excluir_conta_btn')}</Text>
-          </Pressable>
+            <Input
+              icon="map"
+              placeholder={t('editar_perfil.placeholder_postcode')}
+              value={postcode}
+              onChangeText={(txt) => setPostcode(txt.toUpperCase())}
+              autoCapitalize="characters"
+            />
 
-          <Modal
-            visible={modalExcluirVisivel}
-            animationType="fade"
-            transparent={true}
-            onRequestClose={() => setModalExcluirVisivel(false)}
-          >
-            <View style={styles.modalOverlay}>
-              <View style={styles.modalConfirmContent}>
-                <View style={styles.modalConfirmIconContainer}>
-                  <Feather name="alert-triangle" size={32} color="#ef4444" />
+            <View style={{ width: "100%" }}>
+              <Pressable
+                onPress={() => {
+                  Keyboard.dismiss();
+                  setListaIdiomasAberta(!listaIdiomasAberta);
+                  setListaAreaAberta(false);
+                }}
+                style={styles.multiSelectInputContainerSimulado}
+              >
+                <Feather name="globe" size={22} color="#2c72a8" style={styles.dropdownIconSimulado} />
+
+                <View style={styles.inputInternoWrapper}>
+                  {idiomasSelecionados.length === 0 ? (
+                    <Text style={styles.placeholderSimulado}>
+                      {t('cadastro_prof.placeholder_idiomas')}
+                    </Text>
+                  ) : (
+                    idiomasSelecionados.map((idm) => {
+                      const idiomaLabel = listaIdiomas.find(
+                        l => l.value.toLowerCase() === idm.trim().toLowerCase() || l.label.toLowerCase() === idm.trim().toLowerCase()
+                      )?.label || idm;
+                      return (
+                        <View key={idm} style={styles.selectedStyleDentro}>
+                          <Text style={styles.textSelectedStyleDentro}>{idiomaLabel}</Text>
+                          <Pressable
+                            onPress={() => setIdiomasSelecionados(prev => prev.filter(i => i !== idm))}
+                            style={styles.closeButton}
+                          >
+                            <Feather name="x" size={13} color="#1e40af" />
+                          </Pressable>
+                        </View>
+                      );
+                    })
+                  )}
                 </View>
 
-                <Text style={styles.modalConfirmTitle}>{t('editar_perfil.modal.titulo')}</Text>
+                <Feather
+                  name={listaIdiomasAberta ? "chevron-up" : "chevron-down"}
+                  size={20}
+                  color="#64748b"
+                  style={{ marginLeft: 6 }}
+                />
+              </Pressable>
 
-                <Text style={styles.modalConfirmDescription}>
-                  {t('editar_perfil.modal.descricao_1')}
-                  <Text style={{ fontWeight: "700" }}>
-                    {t('editar_perfil.modal.descricao_destaque')}
-                  </Text>
-                  {t('editar_perfil.modal.descricao_2')}
+              {listaIdiomasAberta && (
+                <View style={styles.caixaListaInline}>
+                  <ScrollView
+                    nestedScrollEnabled={true}
+                    showsVerticalScrollIndicator={false}
+                    style={{ maxHeight: 200 }}
+                  >
+                    {listaIdiomas.map((item) => {
+                      const jaSelecionado = idiomasSelecionados.includes(item.value);
+                      return (
+                        <Pressable
+                          key={item.value}
+                          style={[
+                            styles.itemListaInline,
+                            jaSelecionado && styles.itemListaSelecionado
+                          ]}
+                          onPress={() => {
+                            if (jaSelecionado) {
+                              setIdiomasSelecionados(prev => prev.filter(i => i !== item.value));
+                            } else {
+                              setIdiomasSelecionados(prev => [...prev, item.value]);
+                            }
+
+                            setListaIdiomasAberta(false);
+                          }}
+                        >
+                          <Text style={[
+                            styles.textoItemInline,
+                            jaSelecionado && styles.textoItemSelecionado
+                          ]}>
+                            {item.label}
+                          </Text>
+                          {jaSelecionado && (
+                            <Feather name="check" size={18} color="#2c72a8" />
+                          )}
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+                </View>
+              )}
+            </View>
+
+            <View style={{ width: "100%" }}>
+              <Pressable
+                onPress={() => {
+                  Keyboard.dismiss();
+                  setListaAreaAberta(!listaAreaAberta);
+                  setListaIdiomasAberta(false);
+                }}
+                style={styles.selectSimuladoContainer}
+              >
+                <Feather name="tool" size={22} color="#2c72a8" style={{ marginRight: 10 }} />
+
+                <Text
+                  style={areaDeAtuacao ? styles.textoSelecionadoSimulado : styles.placeholderSimulado}
+                  numberOfLines={1}
+                >
+                  {traduzirArea(areaDeAtuacao) || t('cadastro_prof.placeholder_area')}
                 </Text>
 
-                <View style={styles.modalConfirmButtonsRow}>
-                  <Pressable
-                    style={styles.btnConfirmCancelar}
-                    onPress={() => setModalExcluirVisivel(false)}
-                  >
-                    <Text style={styles.btnConfirmCancelarText}>{t('editar_perfil.modal.cancelar_btn')}</Text>
-                  </Pressable>
+                <Feather
+                  name={listaAreaAberta ? "chevron-up" : "chevron-down"}
+                  size={20}
+                  color="#64748b"
+                  style={{ marginLeft: "auto" }}
+                />
+              </Pressable>
 
-                  <Pressable
-                    style={styles.btnConfirmExcluir}
-                    onPress={handleExcluirContaDefinitiva}
+              {listaAreaAberta && (
+                <View style={styles.caixaListaInline}>
+                  <ScrollView
+                    nestedScrollEnabled={true}
+                    showsVerticalScrollIndicator={false}
+                    style={{ maxHeight: 200 }}
                   >
-                    <Text style={styles.btnConfirmExcluirText}>{t('editar_perfil.modal.confirmar_btn')}</Text>
-                  </Pressable>
+                    {listaAreasAtuacao.map((item) => {
+                      const areaSelecionada = identificarArea(areaDeAtuacao);
+                        const selecionada = areaDeAtuacao === item.label ||
+                          (areaSelecionada !== null && areaSelecionada === identificarArea(item.value));
+                      return (
+                        <Pressable
+                          key={item.value}
+                          style={[
+                            styles.itemListaInline,
+                            selecionada && styles.itemListaSelecionado
+                          ]}
+                          onPress={() => {
+                            setAreaDeAtuacao(item.label);
+                            setListaAreaAberta(false);
+                          }}
+                        >
+                          <Text style={[
+                            styles.textoItemInline,
+                            selecionada && styles.textoItemSelecionado
+                          ]}>
+                            {item.label}
+                          </Text>
+                          {selecionada && (
+                            <Feather name="check" size={18} color="#2c72a8" />
+                          )}
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
                 </View>
+              )}
+            </View>
+
+            <Input icon="link" placeholder={t('editar_perfil.url_site')} value={siteUrl} onChangeText={setSiteUrl} autoCapitalize="none" />
+            <Input icon="hash" placeholder={t('editar_perfil.redes_sociais')} value={redesSociais} onChangeText={setRedesSociais} autoCapitalize="none" />
+
+            <Input
+              icon="align-left"
+              placeholder={t('editar_perfil.placeholder_sobre_mim')}
+              value={sobreMim}
+              onChangeText={setSobreMim}
+              multiline={true}
+              numberOfLines={4}
+              containerStyle={{ alignItems: 'flex-start', paddingTop: 12 }}
+              style={{ textAlignVertical: 'top' }}
+            />
+
+            <View style={styles.radioSection}>
+              <Text style={styles.radioSectionTitle}>{t('editar_perfil.tipo_atendimento')}</Text>
+              <View style={styles.radioContainer}>
+                <Pressable style={styles.radioRow} onPress={() => setTipoAtendimento("domicilio")}>
+                  <View style={[styles.radioOuter, tipoAtendimento === "domicilio" && styles.radioOuterActive]}>
+                    {tipoAtendimento === "domicilio" && <View style={styles.radioInner} />}
+                  </View>
+                  <Text style={styles.radioLabel}>{t('editar_perfil.domicilio')}</Text>
+                </Pressable>
+
+                <Pressable style={styles.radioRow} onPress={() => setTipoAtendimento("estabelecimento")}>
+                  <View style={[styles.radioOuter, tipoAtendimento === "estabelecimento" && styles.radioOuterActive]}>
+                    {tipoAtendimento === "estabelecimento" && <View style={styles.radioInner} />}
+                  </View>
+                  <Text style={styles.radioLabel}>{t('editar_perfil.estabelecimento')}</Text>
+                </Pressable>
+
+                <Pressable style={styles.radioRow} onPress={() => setTipoAtendimento("ambos")}>
+                  <View style={[styles.radioOuter, tipoAtendimento === "ambos" && styles.radioOuterActive]}>
+                    {tipoAtendimento === "ambos" && <View style={styles.radioInner} />}
+                  </View>
+                  <Text style={styles.radioLabel}>{t('editar_perfil.ambos')}</Text>
+                </Pressable>
               </View>
             </View>
-          </Modal>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+
+            <View style={styles.galeriaEditSection}>
+              <Text style={styles.galeriaSectionTitle}>{t('editar_perfil.galeria_titulo')}</Text>
+              <Text style={styles.galeriaSectionSubtitle}>{t('editar_perfil.galeria_subtitulo')}.</Text>
+
+              <View style={styles.galeriaGrid}>
+                <Pressable style={styles.btnAdicionarFotoQuadrado} onPress={escolherMaisFotosGaleria}>
+                  <Feather name="plus" size={28} color="#2c72a8" />
+                  <Text style={styles.btnAdicionarFotoTexto}>{t('editar_perfil.adicionar')}</Text>
+                </Pressable>
+
+                {fotosNuvem.map((foto) => (
+                  <View key={foto.id} style={styles.fotoQuadradoWrapper}>
+                    <Image source={{ uri: foto.imagem_url }} style={styles.fotoGaleriaItem} />
+                    <Pressable
+                      style={styles.btnRemoverFotoX}
+                      onPress={() => removerFotoDaGaleria({ id: foto.id, uri: foto.imagem_url })}
+                    >
+                      <Feather name="x" size={12} color="#fff" />
+                    </Pressable>
+                  </View>
+                ))}
+
+                {novasFotosLocais.map((uri, idx) => (
+                  <View key={`local-${idx}`} style={styles.fotoQuadradoWrapper}>
+                    <Image source={{ uri: uri }} style={styles.fotoGaleriaItem} />
+                    <View style={styles.badgeNovaFoto}><Text style={styles.badgeText}>{t('editar_perfil.badge_nova')}</Text></View>
+                    <Pressable style={styles.btnRemoverFotoX} onPress={() => removerFotoDaGaleria({ uri: uri })}>
+                      <Feather name="x" size={12} color="#fff" />
+                    </Pressable>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            <Button label={t('editar_perfil.salvar_alteracoes')} onPress={handleSalvarEdicao} />
+
+            <Pressable
+              style={[styles.btnExcluirConta, loading && { opacity: 0.5 }]}
+              onPress={() => setModalExcluirVisivel(true)}
+              disabled={loading}
+            >
+              <Feather name="trash-2" size={16} color="#ef4444" />
+              <Text style={styles.btnExcluirContaText}>{t('editar_perfil.excluir_conta_btn')}</Text>
+            </Pressable>
+
+            <Modal
+              visible={modalExcluirVisivel}
+              animationType="fade"
+              transparent={true}
+              onRequestClose={() => setModalExcluirVisivel(false)}
+            >
+              <View style={styles.modalOverlay}>
+                <View style={styles.modalConfirmContent}>
+                  <View style={styles.modalConfirmIconContainer}>
+                    <Feather name="alert-triangle" size={32} color="#ef4444" />
+                  </View>
+
+                  <Text style={styles.modalConfirmTitle}>{t('editar_perfil.modal.titulo')}</Text>
+
+                  <Text style={styles.modalConfirmDescription}>
+                    {t('editar_perfil.modal.descricao_1')}
+                    <Text style={{ fontWeight: "700" }}>
+                      {t('editar_perfil.modal.descricao_destaque')}
+                    </Text>
+                    {t('editar_perfil.modal.descricao_2')}
+                  </Text>
+
+                  <View style={styles.modalConfirmButtonsRow}>
+                    <Pressable
+                      style={styles.btnConfirmCancelar}
+                      onPress={() => setModalExcluirVisivel(false)}
+                    >
+                      <Text style={styles.btnConfirmCancelarText}>{t('editar_perfil.modal.cancelar_btn')}</Text>
+                    </Pressable>
+
+                    <Pressable
+                      style={styles.btnConfirmExcluir}
+                      onPress={handleExcluirContaDefinitiva}
+                    >
+                      <Text style={styles.btnConfirmExcluirText}>{t('editar_perfil.modal.confirmar_btn')}</Text>
+                    </Pressable>
+                  </View>
+                </View>
+              </View>
+            </Modal>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   scrollContainer: {
     padding: 32,
-    paddingTop: 85,
+    paddingTop: 15,
     backgroundColor: "#fdfdfd",
-    paddingBottom: 35,
+    paddingBottom: 32,
   },
   loadingContainer: {
     flex: 1,
@@ -815,32 +867,57 @@ const styles = StyleSheet.create({
     marginTop: 5,
     gap: 15,
   },
-  dropdownContainer: {
+  selectSimuladoContainer: {
     flexDirection: "row",
     alignItems: "center",
+    height: 54,
+    backgroundColor: "#f8fafc",
+    borderRadius: 12,
     borderWidth: 1,
     borderLeftWidth: 3,
     borderRightWidth: 3,
     borderColor: "#2c72a8",
-    borderRadius: 8,
-    backgroundColor: "#fff",
-    height: 55,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
   },
-  dropdownIcon: {
-    marginRight: 10,
-  },
-  dropdown: {
+  placeholderSimulado: {
+    fontSize: 16,
+    color: "#94a3b8",
     flex: 1,
-    height: "100%",
   },
-  placeholderStyle: {
-    fontSize: 15,
-    color: "##64748b",
+  textoSelecionadoSimulado: {
+    fontSize: 16,
+    color: "#222739",
+    flex: 1,
   },
-  selectedTextStyle: {
+  caixaListaInline: {
+    width: "100%",
+    marginTop: 1,
+    borderRadius: 12,
+    backgroundColor: "#f8fafc",
+    borderWidth: 1,
+    borderColor: "#2c72a8",
+    overflow: "hidden",
+  },
+  itemListaInline: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: 0.5,
+    borderBottomColor: "#e2e8f0",
+  },
+  itemListaSelecionado: {
+    backgroundColor: "#eff6ff",
+  },
+  textoItemInline: {
     fontSize: 15,
-    color: "#1e293b",
+    color: "#334155",
+    fontWeight: "500",
+  },
+  textoItemSelecionado: {
+    color: "#2c72a8",
+    fontWeight: "700",
   },
   radioSection: {
     marginTop: 8,
@@ -880,50 +957,6 @@ const styles = StyleSheet.create({
   radioLabel: {
     fontSize: 16,
     color: "#334155",
-  },
-  multiSelectContainer: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderWidth: 1,
-    borderLeftWidth: 3,
-    borderRightWidth: 3,
-    borderColor: "#2c72a8",
-    borderRadius: 8,
-    backgroundColor: "#fff",
-    minHeight: 55,
-    height: "auto",
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    marginBottom: 15,
-  },
-  selectedStyle: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 6,
-    backgroundColor: "#eff6ff",
-    borderWidth: 1,
-    borderColor: "#dbeafe",
-    marginTop: 4,
-    marginBottom: 4,
-    marginRight: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    gap: 6,
-  },
-  textSelectedStyle: {
-    marginRight: 5,
-    fontSize: 13,
-    color: "#1e40af",
-    fontWeight: "500",
-  },
-  inputSearchStyle: {
-    height: 40,
-    fontSize: 15,
-    borderRadius: 6,
-  },
-  iconStyle: {
-    width: 20,
-    height: 20,
   },
   btnExcluirConta: {
     flexDirection: "row",
@@ -1094,32 +1127,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: "700",
   },
-  caixaSugestoesFloating: {
-    position: "absolute",
-    top: 58,
-    left: 0,
-    right: 0,
-    backgroundColor: "#ffffff",
-    borderWidth: 2,
-    borderColor: "#2c72a8",
-    borderRadius: 8,
-    zIndex: 99,
-    elevation: 5,
-    shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-  },
-  itemSugestaoRow: {
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: "#f1f5f9",
-  },
-  itemSugestaoTexto: {
-    fontSize: 15,
-    color: "#334155",
-    fontWeight: "500",
-  },
   multiSelectInputContainerSimulado: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1134,7 +1141,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     width: "100%",
-    marginBottom: 15,
   },
   dropdownIconSimulado: {
     marginLeft: -5,
@@ -1147,15 +1153,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
-  },
-  textInputNativoDentro: {
-    flex: 1,
-    minWidth: 120,
-    height: 32,
-    fontSize: 16,
-    color: "#334155",
-    padding: 0,
-    margin: 0,
   },
   selectedStyleDentro: {
     flexDirection: "row",

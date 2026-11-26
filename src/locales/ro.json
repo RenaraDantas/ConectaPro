@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "Mesaje",
+    "aba_editar": "Editează profilul",
+    "titulo": "Mesajele mele",
+    "subtitulo": "Conversații cu clienții tăi",
+    "carregando": "Se încarcă conversațiile…",
+    "erro_carregar": "Conversațiile nu au putut fi încărcate.",
+    "tentar_novamente": "Încearcă din nou",
+    "sem_conversas": "Nu ai încă nicio conversație",
+    "descricao_vazia": "Mesajele clienților tăi vor apărea aici.",
+    "fotografia": "Fotografie",
+    "sem_mensagens": "Nu există încă mesaje.",
+    "conversa": "Conversație",
+    "cliente": "Client",
+    "profissional": "Profesionist",
+    "carregando_conversa": "Se încarcă conversația…",
+    "erro_abrir": "Această conversație nu a putut fi deschisă.",
+    "escreva": "Scrie un mesaj…",
+    "primeira_mensagem": "Trimite primul mesaj!",
+    "erro_enviar": "Mesajul nu a putut fi trimis.",
+    "acesso_fotos": "Permite accesul la fotografii pentru a trimite o imagine.",
+    "formato": "Alege o fotografie JPG, PNG sau WebP.",
+    "tamanho": "Alege o fotografie de cel mult 5 MB.",
+    "erro_enviar_foto": "Fotografia nu a putut fi trimisă.",
+    "erro_abrir_foto": "Fotografia nu a putut fi deschisă.",
+    "erro_carregar_foto": "Fotografia nu a putut fi încărcată.",
+    "ampliar_foto": "Mărește fotografia",
+    "fechar_foto": "Închide fotografia"
+  },
+  "biometria": {
+    "entrar_senha": "Autentifică-te cu parola pentru a continua.",
+    "conta_diferente": "Alt cont",
+    "indisponivel": "Biometria nu este disponibilă",
+    "configurar": "Configurează amprenta sau recunoașterea facială în setările dispozitivului.",
+    "falha": "Identitatea nu a putut fi verificată.",
+    "ativar_pergunta": "Activezi autentificarea biometrică?",
+    "ativar_descricao": "Folosește amprenta sau recunoașterea facială pentru a accesa ConectaPro.",
+    "agora_nao": "Nu acum",
+    "ativar": "Activează biometria",
+    "ativada": "Biometrie activată",
+    "falha_ativar": "Biometria nu a putut fi activată. Încearcă din nou.",
+    "conta_nao_identificada": "Contul nu a putut fi identificat.",
+    "falha_escolha": "Alegerea ta nu a putut fi salvată. Încearcă din nou.",
+    "falha_seguranca": "Securitatea sesiunii nu a putut fi verificată.",
+    "bloqueio_temporario": "Accesul la ConectaPro este blocat temporar. Repornește aplicația pentru a încerca din nou.",
+    "verificar_sessao": "Se verifică sesiunea…",
+    "sair": "Deconectează-te",
+    "desativada": "Biometrie dezactivată",
+    "autenticar": "Autentifică-te în ConectaPro",
+    "cancelar": "Anulează",
+    "codigo_dispositivo": "Folosește codul dispozitivului"
+  },
   "select_language": "Alege limba ta",
   "landing": {
     "frase_animada": "Profesionistul potrivit, în limba ta.",
@@ -10,7 +62,26 @@
     "ja_tem_conta": "Ai deja un cont? ",
     "entre_aqui": "Conectează-te aici."
   },
+  "nova_senha": {
+    "titulo": "Resetează parola",
+    "subtitulo_codigo": "Introdu codul de 8 cifre trimis la {{email}} și alege o parolă nouă.",
+    "placeholder_codigo": "Cod de 8 cifre",
+    "placeholder_nova": "Parolă nouă",
+    "placeholder_confirmar": "Confirmă parola",
+    "a_guardar": "Se verifică…",
+    "botao_atualizar": "Schimbă parola",
+    "alertas": {
+      "email_nao_identificado": "Revino la ecranul de autentificare și introdu adresa de e-mail.",
+      "codigo_invalido": "Introdu toate cele 8 cifre ale codului primit.",
+      "minimo_caracteres": "Parola trebuie să aibă cel puțin 6 caractere.",
+      "nao_coincidem": "Parolele nu coincid.",
+      "atualizada": "Parola a fost actualizată",
+      "erro_codigo": "Codul este nevalid sau a expirat. Solicită un cod nou.",
+      "erro_atualizar": "Parola nu a putut fi actualizată. Încearcă din nou."
+    }
+  },
   "login": {
+    "esqueceu_senha": "Ai uitat parola?",
     "entrar": "Conectare",
     "acesse_conta": "Accesează-ți contul cu e-mail și parolă.",
     "email": "E-mail",
@@ -19,6 +90,11 @@
     "nao_tem_conta": "Nu ai un cont? ",
     "retornar": "Înapoi.",
     "alertas": {
+      "atencao": "Atenție",
+      "digite_email_recuperacao": "Introdu adresa de e-mail pentru a primi un cod de recuperare.",
+      "email_enviado": "Cod trimis",
+      "verifique_caixa_entrada": "Ți-am trimis prin e-mail un cod de 8 cifre.",
+      "erro_recuperar": "Codul nu a putut fi trimis. Încearcă din nou.",
       "erro": "Eroare",
       "preencha_campos": "Vă rugăm să completați toate câmpurile.",
       "usuario_nao_encontrado": "Utilizator negăsit.",
@@ -64,7 +140,8 @@
       "conta_existente": "Cont existent",
       "email_associado": "Acest e-mail este deja asociat unui cont. Încercați să vă conectați sau folosiți alt e-mail.",
       "erro_cadastrar": "Eroare la înregistrare",
-      "erro_tente_navazie": "Vă rugăm să încercați din nou mai târziu."
+      "erro_tente_navazie": "Vă rugăm să încercați din nou mai târziu.",
+      "erro_tente_tarde": "Încearcă din nou mai târziu."
     }
   },
   "cadastro_prof": {
@@ -126,7 +203,10 @@
       "pedreiro": "Zidar",
       "pintura": "Zugrăveli/Pictură",
       "programacao": "Web Design și Programare",
-      "outros": "Altele"
+      "outros": "Altele",
+      "artesanato": "Meșteșuguri",
+      "limpeza": "Curățenie",
+      "mercado_talho": "Magazin alimentar sau măcelărie"
     },
     "alertas": {
       "permissao_necessaria": "Permisiune necesară",
@@ -192,14 +272,23 @@
       "tente_novamente": "Încercați din nou.",
       "erro_titulo": "Eroare",
       "impossivel_abrir_link": "Nu s-a putut deschide linkul furnizat.",
-      "link_invalido": "Linkul introdus este nevalid."
+      "link_invalido": "Linkul introdus este nevalid.",
+      "erro_sair": "Deconectarea nu a reușit. Încearcă din nou.",
+      "cliente_para_avaliar": "Autentifică-te ca client pentru a lăsa o recenzie.",
+      "avaliar_proprio": "Nu îți poți evalua propriul profil.",
+      "entrar_para_mensagem": "Autentifică-te pentru a trimite un mesaj.",
+      "profissional_nao_identificado": "Profesionistul nu a putut fi identificat.",
+      "mensagem_propria": "Nu îți poți trimite mesaje ție însuți."
     },
     "modal": {
       "quantas_estrelas": "Câte stele doriți să oferiți?",
       "escreva_comentario": "Scrie un comentariu",
       "placeholder_experiencia": "Spune-ne cum a fost experiența ta cu acest profesionist...",
       "submeter_btn": "Trimite Evaluarea"
-    }
+    },
+    "localizacao_vazia": "Locație nespecificată",
+    "descricao_vazia": "Acest profesionist nu a adăugat încă o descriere.",
+    "campo_vazio": "Nespecificat"
   },
   "editar_perfil": {
     "aba_titulo": "Editare Profil",
@@ -240,7 +329,10 @@
       "pedreiro": "Zidar",
       "pintura": "Zugrăveli/Pictură",
       "programacao": "Web Design și Programare",
-      "outros": "Altele"
+      "outros": "Altele",
+      "artesanato": "Meșteșuguri",
+      "limpeza": "Curățenie",
+      "mercado_talho": "Magazin alimentar sau măcelărie"
     },
     "url_site": "URL site",
     "redes_sociais": "Rețele Sociale",
@@ -369,7 +461,11 @@
       "pedreiro": "Zidar",
       "pintura": "Zugrăveli/Pictură",
       "programacao": "Web Design și Programare",
-      "outros": "Altele"
+      "outros": "Altele",
+      "artesanato": "Meșteșuguri",
+      "limpeza": "Curățenie",
+      "organizacao": "Organizare Evenimente",
+      "mercado_talho": "Magazin alimentar sau măcelărie"
     },
     "idiomas": {
       "en": "Engleză",
@@ -387,6 +483,17 @@
     "abas_cliente": {
       "explorar": "Explorează",
       "minha_conta": "Contul Meu"
+    },
+    "alertas": {
+      "confirmar_sair": "Vrei să ieși din aplicație?",
+      "erro_bloquear": "Aplicația nu a putut fi blocată. Încearcă din nou."
     }
+  },
+  "abas_cliente": {
+    "explorar": "Explorează",
+    "minha_conta": "Contul meu"
+  },
+  "comum": {
+    "voltar": "Înapoi"
   }
 }

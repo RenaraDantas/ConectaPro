@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "Nachrichten",
+    "aba_editar": "Profil bearbeiten",
+    "titulo": "Meine Nachrichten",
+    "subtitulo": "Unterhaltungen mit deinen Kunden",
+    "carregando": "Unterhaltungen werden geladen…",
+    "erro_carregar": "Die Unterhaltungen konnten nicht geladen werden.",
+    "tentar_novamente": "Erneut versuchen",
+    "sem_conversas": "Noch keine Unterhaltungen",
+    "descricao_vazia": "Nachrichten deiner Kunden erscheinen hier.",
+    "fotografia": "Foto",
+    "sem_mensagens": "Noch keine Nachrichten.",
+    "conversa": "Unterhaltung",
+    "cliente": "Kunde",
+    "profissional": "Dienstleister",
+    "carregando_conversa": "Unterhaltung wird geladen…",
+    "erro_abrir": "Diese Unterhaltung konnte nicht geöffnet werden.",
+    "escreva": "Schreibe eine Nachricht…",
+    "primeira_mensagem": "Sende die erste Nachricht!",
+    "erro_enviar": "Die Nachricht konnte nicht gesendet werden.",
+    "acesso_fotos": "Erlaube den Zugriff auf deine Fotos, um ein Bild zu senden.",
+    "formato": "Wähle ein Foto im JPG-, PNG- oder WebP-Format.",
+    "tamanho": "Wähle ein Foto mit maximal 5 MB.",
+    "erro_enviar_foto": "Das Foto konnte nicht gesendet werden.",
+    "erro_abrir_foto": "Das Foto konnte nicht geöffnet werden.",
+    "erro_carregar_foto": "Das Foto konnte nicht geladen werden.",
+    "ampliar_foto": "Foto vergrößern",
+    "fechar_foto": "Foto schließen"
+  },
+  "biometria": {
+    "entrar_senha": "Melde dich mit deinem Passwort an, um fortzufahren.",
+    "conta_diferente": "Anderes Konto",
+    "indisponivel": "Biometrie nicht verfügbar",
+    "configurar": "Richte den Fingerabdruck oder die Gesichtserkennung in den Geräteeinstellungen ein.",
+    "falha": "Die Authentifizierung ist fehlgeschlagen.",
+    "ativar_pergunta": "Biometrische Anmeldung aktivieren?",
+    "ativar_descricao": "Verwende deinen Fingerabdruck oder die Gesichtserkennung, um auf ConectaPro zuzugreifen.",
+    "agora_nao": "Nicht jetzt",
+    "ativar": "Biometrie aktivieren",
+    "ativada": "Biometrie aktiviert",
+    "falha_ativar": "Die Biometrie konnte nicht aktiviert werden. Versuche es erneut.",
+    "conta_nao_identificada": "Das Konto konnte nicht identifiziert werden.",
+    "falha_escolha": "Die Auswahl konnte nicht gespeichert werden. Versuche es erneut.",
+    "falha_seguranca": "Die Sicherheit der Sitzung konnte nicht überprüft werden.",
+    "bloqueio_temporario": "Der Zugriff auf ConectaPro ist vorübergehend gesperrt. Starte die App neu.",
+    "verificar_sessao": "Sitzung wird überprüft…",
+    "sair": "Abmelden",
+    "desativada": "Biometrie deaktiviert",
+    "autenticar": "Bei ConectaPro authentifizieren",
+    "cancelar": "Abbrechen",
+    "codigo_dispositivo": "Gerätecode verwenden"
+  },
   "select_language": "Wählen Sie Ihre Sprache",
   "landing": {
     "frase_animada": "Der richtige Fachmann, in Ihrer Sprache.",
@@ -10,8 +62,26 @@
     "ja_tem_conta": "Haben Sie bereits ein Konto? ",
     "entre_aqui": "Hier anmelden."
   },
-  
+  "nova_senha": {
+    "titulo": "Passwort zurücksetzen",
+    "subtitulo_codigo": "Gib den achtstelligen Code ein, den wir an {{email}} gesendet haben, und wähle ein neues Passwort.",
+    "placeholder_codigo": "Achtstelliger Code",
+    "placeholder_nova": "Neues Passwort",
+    "placeholder_confirmar": "Passwort bestätigen",
+    "a_guardar": "Wird überprüft…",
+    "botao_atualizar": "Passwort ändern",
+    "alertas": {
+      "email_nao_identificado": "Kehre zur Anmeldung zurück und gib deine E-Mail-Adresse ein.",
+      "codigo_invalido": "Gib alle acht Ziffern des erhaltenen Codes ein.",
+      "minimo_caracteres": "Dein Passwort muss mindestens sechs Zeichen lang sein.",
+      "nao_coincidem": "Die Passwörter stimmen nicht überein.",
+      "atualizada": "Passwort aktualisiert",
+      "erro_codigo": "Der Code ist ungültig oder abgelaufen. Fordere einen neuen Code an.",
+      "erro_atualizar": "Das Passwort konnte nicht aktualisiert werden. Versuche es erneut."
+    }
+  },
   "login": {
+    "esqueceu_senha": "Passwort vergessen?",
     "entrar": "Einloggen",
     "acesse_conta": "Melden Sie sich mit E-Mail und Passwort bei Ihrem Konto an.",
     "email": "E-Mail",
@@ -20,6 +90,11 @@
     "nao_tem_conta": "Haben Sie kein Konto? ",
     "retornar": "Zurück.",
     "alertas": {
+      "atencao": "Achtung",
+      "digite_email_recuperacao": "Gib deine E-Mail-Adresse ein, um einen Wiederherstellungscode zu erhalten.",
+      "email_enviado": "Code gesendet",
+      "verifique_caixa_entrada": "Wir haben dir einen achtstelligen Code per E-Mail gesendet.",
+      "erro_recuperar": "Der Code konnte nicht gesendet werden. Versuche es erneut.",
       "erro": "Fehler",
       "preencha_campos": "Bitte füllen Sie alle Felder aus.",
       "usuario_nao_encontrado": "Benutzer nicht gefunden.",
@@ -127,7 +202,10 @@
       "pedreiro": "Maurer",
       "pintura": "Malerarbeiten",
       "programacao": "Webdesign und Programmierung",
-      "outros": "Andere"
+      "outros": "Andere",
+      "artesanato": "Kunsthandwerk",
+      "limpeza": "Reinigung",
+      "mercado_talho": "Lebensmittelgeschäft oder Metzgerei"
     },
     "alertas": {
       "permissao_necessaria": "Berechtigung erforderlich",
@@ -192,14 +270,24 @@
       "tente_novamente": "Bitte versuchen Sie es erneut.",
       "erro_titulo": "Fehler",
       "impossivel_abrir_link": "Der angegebene Link konnte nicht geöffnet werden.",
-      "link_invalido": "Der eingegebene Link ist ungültig."
+      "link_invalido": "Der eingegebene Link ist ungültig.",
+      "erro_sair": "Du konntest nicht abgemeldet werden. Versuche es erneut.",
+      "cliente_para_avaliar": "Melde dich als Kunde an, um eine Bewertung abzugeben.",
+      "avaliar_proprio": "Du kannst dein eigenes Profil nicht bewerten.",
+      "entrar_para_mensagem": "Melde dich an, um eine Nachricht zu senden.",
+      "profissional_nao_identificado": "Der Dienstleister konnte nicht identifiziert werden.",
+      "mensagem_propria": "Du kannst dir selbst keine Nachrichten senden."
     },
     "modal": {
       "quantas_estrelas": "Wie viele Sterne möchten Sie geben?",
       "escreva_comentario": "Schreiben Sie einen Kommentar",
       "placeholder_experiencia": "Erzählen Sie uns von Ihrer Erfahrung mit diesem Profi...",
       "submeter_btn": "Bewertung absenden"
-    }
+    },
+    "sem_avaliacoes": "Noch keine Bewertungen",
+    "localizacao_vazia": "Kein Standort angegeben",
+    "descricao_vazia": "Dieser Dienstleister hat noch keine Beschreibung hinzugefügt.",
+    "campo_vazio": "Nicht angegeben"
   },
   "editar_perfil": {
     "aba_titulo": "Profil bearbeiten",
@@ -240,7 +328,10 @@
       "pedreiro": "Maurer",
       "pintura": "Malerarbeiten",
       "programacao": "Webdesign und Programmierung",
-      "outros": "Andere"
+      "outros": "Andere",
+      "artesanato": "Kunsthandwerk",
+      "limpeza": "Reinigung",
+      "mercado_talho": "Lebensmittelgeschäft oder Metzgerei"
     },
     "url_site": "Website-URL",
     "redes_sociais": "Soziale Netzwerke",
@@ -369,7 +460,11 @@
       "pedreiro": "Maurer",
       "pintura": "Malerarbeiten",
       "programacao": "Webdesign und Programmierung",
-      "outros": "Andere"
+      "outros": "Andere",
+      "artesanato": "Kunsthandwerk",
+      "limpeza": "Reinigung",
+      "organizacao": "Eventorganisation",
+      "mercado_talho": "Lebensmittelgeschäft oder Metzgerei"
     },
     "idiomas": {
       "en": "Englisch",
@@ -387,6 +482,17 @@
     "abas_cliente": {
       "explorar": "Entdecken",
       "minha_conta": "Mein Konto"
+    },
+    "alertas": {
+      "confirmar_sair": "Möchtest du die App verlassen?",
+      "erro_bloquear": "Die App konnte nicht gesperrt werden. Versuche es erneut."
     }
+  },
+  "abas_cliente": {
+    "explorar": "Entdecken",
+    "minha_conta": "Mein Konto"
+  },
+  "comum": {
+    "voltar": "Zurück"
   }
 }

@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "Messaggi",
+    "aba_editar": "Modifica profilo",
+    "titulo": "I miei messaggi",
+    "subtitulo": "Conversazioni con i tuoi clienti",
+    "carregando": "Caricamento delle conversazioni…",
+    "erro_carregar": "Impossibile caricare le conversazioni.",
+    "tentar_novamente": "Riprova",
+    "sem_conversas": "Non hai ancora conversazioni",
+    "descricao_vazia": "Qui appariranno i messaggi dei tuoi clienti.",
+    "fotografia": "Foto",
+    "sem_mensagens": "Non ci sono ancora messaggi.",
+    "conversa": "Conversazione",
+    "cliente": "Cliente",
+    "profissional": "Professionista",
+    "carregando_conversa": "Caricamento della conversazione…",
+    "erro_abrir": "Impossibile aprire questa conversazione.",
+    "escreva": "Scrivi un messaggio…",
+    "primeira_mensagem": "Invia il primo messaggio!",
+    "erro_enviar": "Impossibile inviare il messaggio.",
+    "acesso_fotos": "Consenti l’accesso alle foto per inviare un’immagine.",
+    "formato": "Scegli una foto JPG, PNG o WebP.",
+    "tamanho": "Scegli una foto di massimo 5 MB.",
+    "erro_enviar_foto": "Impossibile inviare la foto.",
+    "erro_abrir_foto": "Impossibile aprire la foto.",
+    "erro_carregar_foto": "Impossibile caricare la foto.",
+    "ampliar_foto": "Ingrandisci foto",
+    "fechar_foto": "Chiudi foto"
+  },
+  "biometria": {
+    "entrar_senha": "Accedi con la password per continuare.",
+    "conta_diferente": "Account diverso",
+    "indisponivel": "Biometria non disponibile",
+    "configurar": "Configura l’impronta digitale o il riconoscimento facciale nelle impostazioni del dispositivo.",
+    "falha": "Non è stato possibile verificare la tua identità.",
+    "ativar_pergunta": "Attivare l’autenticazione biometrica?",
+    "ativar_descricao": "Usa l’impronta digitale o il riconoscimento facciale per accedere a ConectaPro.",
+    "agora_nao": "Non ora",
+    "ativar": "Attiva la biometria",
+    "ativada": "Biometria attivata",
+    "falha_ativar": "Impossibile attivare la biometria. Riprova.",
+    "conta_nao_identificada": "Impossibile identificare l’account.",
+    "falha_escolha": "Impossibile salvare la tua scelta. Riprova.",
+    "falha_seguranca": "Impossibile verificare la sicurezza della sessione.",
+    "bloqueio_temporario": "L’accesso a ConectaPro è temporaneamente bloccato. Riavvia l’app per riprovare.",
+    "verificar_sessao": "Verifica della sessione…",
+    "sair": "Esci",
+    "desativada": "Biometria disattivata",
+    "autenticar": "Autenticati in ConectaPro",
+    "cancelar": "Annulla",
+    "codigo_dispositivo": "Usa il codice del dispositivo"
+  },
   "select_language": "Scegli la tua lingua",
   "landing": {
     "frase_animada": "Il professionista giusto, nella tua lingua.",
@@ -10,7 +62,26 @@
     "ja_tem_conta": "Hai già un account? ",
     "entre_aqui": "Accedi qui."
   },
+  "nova_senha": {
+    "titulo": "Reimposta la password",
+    "subtitulo_codigo": "Inserisci il codice di 8 cifre inviato a {{email}} e scegli una nuova password.",
+    "placeholder_codigo": "Codice di 8 cifre",
+    "placeholder_nova": "Nuova password",
+    "placeholder_confirmar": "Conferma la password",
+    "a_guardar": "Verifica in corso…",
+    "botao_atualizar": "Cambia password",
+    "alertas": {
+      "email_nao_identificado": "Torna alla schermata di accesso e inserisci il tuo indirizzo email.",
+      "codigo_invalido": "Inserisci tutte le 8 cifre del codice ricevuto.",
+      "minimo_caracteres": "La password deve contenere almeno 6 caratteri.",
+      "nao_coincidem": "Le password non coincidono.",
+      "atualizada": "Password aggiornata",
+      "erro_codigo": "Il codice non è valido o è scaduto. Richiedi un nuovo codice.",
+      "erro_atualizar": "Impossibile aggiornare la password. Riprova."
+    }
+  },
   "login": {
+    "esqueceu_senha": "Hai dimenticato la password?",
     "entrar": "Accedi",
     "acesse_conta": "Accedi al tuo account con e-mail e password.",
     "email": "E-mail",
@@ -19,6 +90,11 @@
     "nao_tem_conta": "Non hai un account? ",
     "retornar": "Torna indietro.",
     "alertas": {
+      "atencao": "Attenzione",
+      "digite_email_recuperacao": "Inserisci il tuo indirizzo email per ricevere un codice di recupero.",
+      "email_enviado": "Codice inviato",
+      "verifique_caixa_entrada": "Ti abbiamo inviato un codice di 8 cifre via email.",
+      "erro_recuperar": "Impossibile inviare il codice. Riprova.",
       "erro": "Errore",
       "preencha_campos": "Si prega di compilare tutti i campi.",
       "usuario_nao_encontrado": "Utente non trovato.",
@@ -126,7 +202,10 @@
       "pedreiro": "Muratore",
       "pintura": "Tinteggiatura",
       "programacao": "Web Design e Programmazione",
-      "outros": "Altro"
+      "outros": "Altro",
+      "artesanato": "Artigianato",
+      "limpeza": "Pulizie",
+      "mercado_talho": "Alimentari o macelleria"
     },
     "alertas": {
       "permissao_necessaria": "Permesso richiesto",
@@ -192,14 +271,23 @@
       "tente_novamente": "Riprova.",
       "erro_titulo": "Errore",
       "impossivel_abrir_link": "Impossibile aprire il link fornito.",
-      "link_invalido": "Il link inserito non è valido."
+      "link_invalido": "Il link inserito non è valido.",
+      "erro_sair": "Impossibile disconnettersi. Riprova.",
+      "cliente_para_avaliar": "Accedi come cliente per lasciare una recensione.",
+      "avaliar_proprio": "Non puoi recensire il tuo profilo.",
+      "entrar_para_mensagem": "Accedi per inviare un messaggio.",
+      "profissional_nao_identificado": "Impossibile identificare il professionista.",
+      "mensagem_propria": "Non puoi inviare messaggi a te stesso."
     },
     "modal": {
       "quantas_estrelas": "Quante stelle vuoi dare?",
       "escreva_comentario": "Scrivi un commento",
       "placeholder_experiencia": "Raccontaci come è stata la tua esperienza con questo professionista...",
       "submeter_btn": "Invia Valutazione"
-    }
+    },
+    "localizacao_vazia": "Posizione non indicata",
+    "descricao_vazia": "Questo professionista non ha ancora aggiunto una descrizione.",
+    "campo_vazio": "Non indicato"
   },
   "editar_perfil": {
     "aba_titulo": "Modifica Profilo",
@@ -240,7 +328,10 @@
       "pedreiro": "Muratore",
       "pintura": "Tinteggiatura",
       "programacao": "Web Design e Programmazione",
-      "outros": "Altro"
+      "outros": "Altro",
+      "artesanato": "Artigianato",
+      "limpeza": "Pulizie",
+      "mercado_talho": "Alimentari o macelleria"
     },
     "url_site": "URL del sito web",
     "redes_sociais": "Social Media",
@@ -369,7 +460,11 @@
       "pedreiro": "Muratore",
       "pintura": "Tinteggiatura",
       "programacao": "Web Design e Programmazione",
-      "outros": "Altro"
+      "outros": "Altro",
+      "artesanato": "Artigianato",
+      "limpeza": "Pulizie",
+      "organizacao": "Organizzazione Eventi",
+      "mercado_talho": "Alimentari o macelleria"
     },
     "idiomas": {
       "en": "Inglese",
@@ -387,6 +482,17 @@
     "abas_cliente": {
       "explorar": "Esplora",
       "minha_conta": "Il mio Account"
+    },
+    "alertas": {
+      "confirmar_sair": "Vuoi uscire dall’app?",
+      "erro_bloquear": "Impossibile bloccare l’app. Riprova."
     }
+  },
+  "abas_cliente": {
+    "explorar": "Esplora",
+    "minha_conta": "Il mio account"
+  },
+  "comum": {
+    "voltar": "Indietro"
   }
 }

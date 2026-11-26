@@ -1,8 +1,11 @@
+import { identificarArea, traduzirArea } from "../../utils/areasAtuacao";
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
+  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -15,8 +18,8 @@ import {
   View
 } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
+import { guardarBloqueioManual, guardarPerfilEncerrado } from "../../services/biometriaService";
 import { supabase } from "../../services/supabase";
-import { useTranslation } from "react-i18next";
 
 interface Prestador {
   id: string;
@@ -43,12 +46,13 @@ export default function FeedBuscar() {
   const [idioma, setIdioma] = useState("");
   const [buscaServico, setBuscaServico] = useState("");
   const [regiao, setRegiao] = useState("");
-  const [idiomasSelecionados, setIdiomasSelecionados] = useState<string[]>([]);
-  const [areaDeAtuacao, setAreaDeAtuacao] = useState("");
+  const [idiomasSelecionados] = useState<string[]>([]);
+  const [areaDeAtuacao] = useState("");
   const [tipoAtendimento, setTipoAtendimento] = useState("");
 
   const listaAreasAtuacao = [
     { label: t('feed.areas_atuacao.advogado'), value: "Advogado" },
+    { label: t('feed.areas_atuacao.artesanato'), value: "Artesanato" },
     { label: t('feed.areas_atuacao.assistencia_tecnica'), value: "Assistência Técnica" },
     { label: t('feed.areas_atuacao.aulas_privadas'), value: "Aulas Privadas" },
     { label: t('feed.areas_atuacao.beleza_estetica'), value: "Beleza e Estética" },
@@ -67,6 +71,7 @@ export default function FeedBuscar() {
     { label: t('feed.areas_atuacao.fotografia'), value: "Fotografia" },
     { label: t('feed.areas_atuacao.jardinagem'), value: "Jardinagem" },
     { label: t('feed.areas_atuacao.limpeza'), value: "Limpeza" },
+     { label: t('feed.areas_atuacao.mercado_talho'), value: "Mercado/Talho" },
     { label: t('feed.areas_atuacao.montagem_moveis'), value: "Montagem de Móveis" },
     { label: t('feed.areas_atuacao.mudancas'), value: "Mudanças" },
     { label: t('feed.areas_atuacao.organizacao'), value: "Organização de Eventos" },
@@ -102,6 +107,22 @@ export default function FeedBuscar() {
     { label: t('feed.idiomas.ur', { defaultValue: "Urdu" }), value: "Urdu" },
   ];
 
+  async function bloquearESair() {
+  try {
+    await guardarBloqueioManual(true);
+    await guardarPerfilEncerrado(true);
+
+    router.replace({ pathname: "/landing", params: { bloquear: "true" }, });
+  } catch (error) {
+    console.error("Erro ao bloquear a ConectaPro:", error);
+
+    Alert.alert(
+      t("login.alertas.erro"),
+      t("feed.alertas.erro_bloquear")
+    );
+  }
+}
+
   async function carregarPrestadores() {
     try {
       setLoading(true);
@@ -131,10 +152,12 @@ export default function FeedBuscar() {
 
       if (buscaServico !== "") {
         const termoLimpo = buscaServico.toLowerCase().trim();
+        const areaProcurada = identificarArea(buscaServico);
         resultado = resultado.filter(p => {
           const areaProf = p.area_atuacao ? p.area_atuacao.toLowerCase() : "";
           const sobreProf = p.sobre_mim ? p.sobre_mim.toLowerCase() : "";
-          return areaProf.includes(termoLimpo) || sobreProf.includes(termoLimpo);
+          return areaProf.includes(termoLimpo) || sobreProf.includes(termoLimpo) ||
+            (areaProcurada !== null && identificarArea(p.area_atuacao) === areaProcurada);
         });
       }
 
@@ -236,7 +259,26 @@ export default function FeedBuscar() {
       behavior={Platform.select({ ios: "padding", android: undefined })}
     >
       <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backButton}>
+        <Pressable
+          onPress={() => {
+            Alert.alert(
+              t("biometria.sair"),
+              t("feed.alertas.confirmar_sair"),
+              [
+                {
+                  text: t("biometria.cancelar"),
+                  style: "cancel",
+                },
+                {
+                  text: t("biometria.sair"),
+                  style: "destructive",
+                  onPress: bloquearESair,
+                },
+              ]
+            );
+          }}
+          style={styles.backButton}
+        >
           <Feather name="arrow-left" size={24} color="#000" />
         </Pressable>
         <Text style={styles.headerTitle}>{t('feed.header_titulo')}</Text>
@@ -368,10 +410,10 @@ export default function FeedBuscar() {
                 />
                 <View style={styles.cardInfo}>
                   <Text style={styles.cardName}>{item.nome_empresa || item.nome}</Text>
-                  <Text style={styles.cardCategory}>{item.area_atuacao}</Text>
+                  <Text style={styles.cardCategory}>{traduzirArea(item.area_atuacao)}</Text>
                   <Text style={styles.cardLocation} numberOfLines={1}>{item.endereco}</Text>
                   <Text style={styles.cardBadge}>
-                    {item.tipo_atendimento === "domicilio" ? "Domicílio" : item.tipo_atendimento === "estabelecimento" ? "Estabelecimento" : "Ambos"}
+                    {item.tipo_atendimento === "domicilio" ? t("feed.filtros_busca.domicilio") : item.tipo_atendimento === "estabelecimento" ? t("feed.filtros_busca.estabelecimento") : t("feed.filtros_busca.ambos")}
                   </Text>
                 </View>
               </Pressable>

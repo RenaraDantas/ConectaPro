@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "Mensagens",
+    "aba_editar": "Editar perfil",
+    "titulo": "Minhas mensagens",
+    "subtitulo": "Conversas com os teus clientes",
+    "carregando": "A carregar conversas…",
+    "erro_carregar": "Não foi possível carregar as conversas.",
+    "tentar_novamente": "Tentar novamente",
+    "sem_conversas": "Ainda não tens conversas",
+    "descricao_vazia": "As mensagens dos teus clientes aparecem aqui.",
+    "fotografia": "Fotografia",
+    "sem_mensagens": "Ainda não há mensagens.",
+    "conversa": "Conversa",
+    "cliente": "Cliente",
+    "profissional": "Profissional",
+    "carregando_conversa": "A carregar conversa…",
+    "erro_abrir": "Não foi possível abrir esta conversa.",
+    "escreva": "Escreve uma mensagem…",
+    "primeira_mensagem": "Envia a primeira mensagem!",
+    "erro_enviar": "Não foi possível enviar a mensagem.",
+    "acesso_fotos": "Permite o acesso às fotografias para enviar uma imagem.",
+    "formato": "Escolhe uma fotografia JPG, PNG ou WebP.",
+    "tamanho": "Escolhe uma fotografia com até 5 MB.",
+    "erro_enviar_foto": "Não foi possível enviar a fotografia.",
+    "erro_abrir_foto": "Não foi possível abrir a fotografia.",
+    "erro_carregar_foto": "Não foi possível carregar a fotografia.",
+    "ampliar_foto": "Ampliar fotografia",
+    "fechar_foto": "Fechar fotografia"
+  },
+  "biometria": {
+    "entrar_senha": "Entra com a tua palavra-passe para continuar.",
+    "conta_diferente": "Conta diferente",
+    "indisponivel": "Biometria indisponível",
+    "configurar": "Ativa a impressão digital ou o reconhecimento facial nas definições do dispositivo.",
+    "falha": "Não foi possível autenticar-te.",
+    "ativar_pergunta": "Ativar autenticação biométrica?",
+    "ativar_descricao": "Usa a impressão digital ou o reconhecimento facial para aceder à ConectaPro.",
+    "agora_nao": "Agora não",
+    "ativar": "Ativar biometria",
+    "ativada": "Biometria ativada",
+    "falha_ativar": "Não foi possível ativar a biometria. Tenta novamente.",
+    "conta_nao_identificada": "Não foi possível identificar a conta.",
+    "falha_escolha": "Não foi possível guardar a tua escolha. Tenta novamente.",
+    "falha_seguranca": "Não foi possível verificar a segurança da sessão.",
+    "bloqueio_temporario": "O acesso à ConectaPro está temporariamente bloqueado. Reinicia a app para tentar novamente.",
+    "verificar_sessao": "A verificar a sessão…",
+    "sair": "Sair da conta",
+    "desativada": "Biometria desativada",
+    "autenticar": "Autenticar na ConectaPro",
+    "cancelar": "Cancelar",
+    "codigo_dispositivo": "Utilizar o código do dispositivo"
+  },
   "select_language": "Escolha o seu idioma",
   "buscar": "Buscar Prestadores",
   "servico": "Tipo de serviço",
@@ -14,7 +66,26 @@
     "ja_tem_conta": "Já tem uma conta? ",
     "entre_aqui": "Entre aqui."
   },
+  "nova_senha": {
+    "titulo": "Redefinir palavra-passe",
+    "subtitulo_codigo": "Introduz o código de 8 dígitos enviado para {{email}} e define a nova palavra-passe.",
+    "placeholder_codigo": "Código de 8 dígitos",
+    "placeholder_nova": "Nova palavra-passe",
+    "placeholder_confirmar": "Confirmar palavra-passe",
+    "a_guardar": "A validar…",
+    "botao_atualizar": "Alterar palavra-passe",
+    "alertas": {
+      "email_nao_identificado": "Volta ao login e introduz o teu email.",
+      "codigo_invalido": "Introduz os 8 dígitos do código que recebeste.",
+      "minimo_caracteres": "A palavra-passe deve ter pelo menos 6 caracteres.",
+      "nao_coincidem": "As palavras-passe não coincidem.",
+      "atualizada": "Palavra-passe atualizada",
+      "erro_codigo": "O código é inválido ou expirou. Pede um novo código.",
+      "erro_atualizar": "Não foi possível atualizar a palavra-passe. Tenta novamente."
+    }
+  },
   "login": {
+    "esqueceu_senha": "Esqueci-me da palavra-passe",
     "entrar": "Entrar",
     "acesse_conta": "Acesse sua conta com e-mail e senha.",
     "email": "E-mail",
@@ -23,6 +94,11 @@
     "nao_tem_conta": "Não tem uma conta? ",
     "retornar": "Retornar.",
     "alertas": {
+      "atencao": "Atenção",
+      "digite_email_recuperacao": "Introduz o teu email para receberes o código de recuperação.",
+      "email_enviado": "Código enviado",
+      "verifique_caixa_entrada": "Enviámos um código de 8 dígitos para o teu email.",
+      "erro_recuperar": "Não foi possível enviar o código. Tenta novamente.",
       "erro": "Erro",
       "preencha_campos": "Por favor, preencha todos os campos.",
       "usuario_nao_encontrado": "Utilizador não encontrado.",
@@ -130,7 +206,10 @@
       "pedreiro": "Pedreiro",
       "pintura": "Pintura",
       "programacao": "Web Design e Programação",
-      "outros": "Outros"
+      "outros": "Outros",
+      "artesanato": "Artesanato",
+      "limpeza": "Limpezas",
+      "mercado_talho": "Mercado/Talho"
     },
     "alertas": {
       "permissao_necessaria": "Permissão necessária",
@@ -195,14 +274,24 @@
       "tente_novamente": "Tente novamente.",
       "erro_titulo": "Erro",
       "impossivel_abrir_link": "Não foi possível abrir o link informado.",
-      "link_invalido": "O link inserido é inválido."
+      "link_invalido": "O link inserido é inválido.",
+      "erro_sair": "Não foi possível sair da conta. Tenta novamente.",
+      "cliente_para_avaliar": "Entra como cliente para avaliar.",
+      "avaliar_proprio": "Não podes avaliar o teu próprio perfil.",
+      "entrar_para_mensagem": "Entra na tua conta para enviar uma mensagem.",
+      "profissional_nao_identificado": "Não foi possível identificar o profissional.",
+      "mensagem_propria": "Não podes enviar mensagens para ti próprio."
     },
     "modal": {
       "quantas_estrelas": "Quantas estrelas deseja dar?",
       "escreva_comentario": "Escreva um comentário",
       "placeholder_experiencia": "Conte-nos como foi a sua experiência com este profissional...",
       "submeter_btn": "Submeter Avaliação"
-    }
+    },
+    "meu_perfil": "O meu perfil",
+    "localizacao_vazia": "Localização por indicar",
+    "descricao_vazia": "Este profissional ainda não adicionou uma descrição.",
+    "campo_vazio": "Por indicar"
   },
   "editar_perfil": {
     "aba_titulo": "Editar Perfil",
@@ -243,7 +332,10 @@
       "pedreiro": "Pedreiro",
       "pintura": "Pintura",
       "programacao": "Web Design e Programação",
-      "outros": "Outros"
+      "outros": "Outros",
+      "artesanato": "Artesanato",
+      "limpeza": "Limpezas",
+      "mercado_talho": "Mercado/Talho"
     },
     "url_site": "URL do Website",
     "redes_sociais": "Redes Sociais",
@@ -372,7 +464,11 @@
       "pedreiro": "Pedreiro",
       "pintura": "Pintura",
       "programacao": "Web Design e Programação",
-      "outros": "Outros"
+      "outros": "Outros",
+      "artesanato": "Artesanato",
+      "limpeza": "Limpezas",
+      "organizacao": "Organização de Eventos",
+      "mercado_talho": "Mercado/Talho"
     },
     "idiomas": {
       "en": "Inglês",
@@ -390,6 +486,17 @@
     "abas_cliente": {
       "explorar": "Explorar",
       "minha_conta": "Minha Conta"
+    },
+    "alertas": {
+      "confirmar_sair": "Queres sair da aplicação?",
+      "erro_bloquear": "Não foi possível bloquear a aplicação. Tenta novamente."
     }
+  },
+  "abas_cliente": {
+    "explorar": "Explorar",
+    "minha_conta": "A minha conta"
+  },
+  "comum": {
+    "voltar": "Voltar"
   }
 }

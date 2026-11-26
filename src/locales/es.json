@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "Mensajes",
+    "aba_editar": "Editar perfil",
+    "titulo": "Mis mensajes",
+    "subtitulo": "Conversaciones con tus clientes",
+    "carregando": "Cargando conversaciones…",
+    "erro_carregar": "No se han podido cargar las conversaciones.",
+    "tentar_novamente": "Reintentar",
+    "sem_conversas": "Aún no tienes conversaciones",
+    "descricao_vazia": "Los mensajes de tus clientes aparecerán aquí.",
+    "fotografia": "Foto",
+    "sem_mensagens": "Aún no hay mensajes.",
+    "conversa": "Conversación",
+    "cliente": "Cliente",
+    "profissional": "Profesional",
+    "carregando_conversa": "Cargando conversación…",
+    "erro_abrir": "No se ha podido abrir esta conversación.",
+    "escreva": "Escribe un mensaje…",
+    "primeira_mensagem": "¡Envía el primer mensaje!",
+    "erro_enviar": "No se ha podido enviar el mensaje.",
+    "acesso_fotos": "Permite el acceso a las fotos para enviar una imagen.",
+    "formato": "Elige una foto JPG, PNG o WebP.",
+    "tamanho": "Elige una foto de hasta 5 MB.",
+    "erro_enviar_foto": "No se ha podido enviar la foto.",
+    "erro_abrir_foto": "No se ha podido abrir la foto.",
+    "erro_carregar_foto": "No se ha podido cargar la foto.",
+    "ampliar_foto": "Ampliar foto",
+    "fechar_foto": "Cerrar foto"
+  },
+  "biometria": {
+    "entrar_senha": "Inicia sesión con tu contraseña para continuar.",
+    "conta_diferente": "Cuenta diferente",
+    "indisponivel": "Biometría no disponible",
+    "configurar": "Configura la huella digital o el reconocimiento facial en los ajustes del dispositivo.",
+    "falha": "No se ha podido verificar tu identidad.",
+    "ativar_pergunta": "¿Activar la autenticación biométrica?",
+    "ativar_descricao": "Usa la huella digital o el reconocimiento facial para acceder a ConectaPro.",
+    "agora_nao": "Ahora no",
+    "ativar": "Activar biometría",
+    "ativada": "Biometría activada",
+    "falha_ativar": "No se ha podido activar la biometría. Inténtalo de nuevo.",
+    "conta_nao_identificada": "No se ha podido identificar la cuenta.",
+    "falha_escolha": "No se ha podido guardar tu elección. Inténtalo de nuevo.",
+    "falha_seguranca": "No se ha podido verificar la seguridad de la sesión.",
+    "bloqueio_temporario": "El acceso a ConectaPro está bloqueado temporalmente. Reinicia la aplicación para volver a intentarlo.",
+    "verificar_sessao": "Verificando la sesión…",
+    "sair": "Cerrar sesión",
+    "desativada": "Biometría desactivada",
+    "autenticar": "Autenticarse en ConectaPro",
+    "cancelar": "Cancelar",
+    "codigo_dispositivo": "Usar el código del dispositivo"
+  },
   "select_language": "Elija su idioma",
   "buscar": "Buscar Prestadores",
   "servico": "Tipo de servicio",
@@ -14,7 +66,26 @@
     "ja_tem_conta": "¿Ya tiene una cuenta? ",
     "entre_aqui": "Inicie sesión aquí."
   },
+  "nova_senha": {
+    "titulo": "Restablecer contraseña",
+    "subtitulo_codigo": "Introduce el código de 8 dígitos enviado a {{email}} y elige una contraseña nueva.",
+    "placeholder_codigo": "Código de 8 dígitos",
+    "placeholder_nova": "Contraseña nueva",
+    "placeholder_confirmar": "Confirmar contraseña",
+    "a_guardar": "Verificando…",
+    "botao_atualizar": "Cambiar contraseña",
+    "alertas": {
+      "email_nao_identificado": "Vuelve a la pantalla de inicio de sesión e introduce tu correo electrónico.",
+      "codigo_invalido": "Introduce los 8 dígitos del código que has recibido.",
+      "minimo_caracteres": "La contraseña debe tener al menos 6 caracteres.",
+      "nao_coincidem": "Las contraseñas no coinciden.",
+      "atualizada": "Contraseña actualizada",
+      "erro_codigo": "El código no es válido o ha caducado. Solicita un código nuevo.",
+      "erro_atualizar": "No se ha podido actualizar la contraseña. Inténtalo de nuevo."
+    }
+  },
   "login": {
+    "esqueceu_senha": "¿Has olvidado tu contraseña?",
     "entrar": "Iniciar sesión",
     "acesse_conta": "Acceda a su cuenta con correo electrónico y contraseña.",
     "email": "Correo electrónico",
@@ -23,6 +94,11 @@
     "nao_tem_conta": "¿No tiene una cuenta? ",
     "retornar": "Volver.",
     "alertas": {
+      "atencao": "Atención",
+      "digite_email_recuperacao": "Introduce tu correo electrónico para recibir un código de recuperación.",
+      "email_enviado": "Código enviado",
+      "verifique_caixa_entrada": "Te hemos enviado un código de 8 dígitos por correo electrónico.",
+      "erro_recuperar": "No se ha podido enviar el código. Inténtalo de nuevo.",
       "erro": "Error",
       "preencha_campos": "Por favor, complete todos los campos.",
       "usuario_nao_encontrado": "Usuario no encontrado.",
@@ -130,7 +206,10 @@
       "pedreiro": "Albañil",
       "pintura": "Pintura",
       "programacao": "Web Design y Programación",
-      "outros": "Otros"
+      "outros": "Otros",
+      "artesanato": "Artesanía",
+      "limpeza": "Limpiezas",
+      "mercado_talho": "Mercado o carnicería"
     },
     "alertas": {
       "permissao_necessaria": "Permiso necesario",
@@ -196,14 +275,23 @@
       "tente_novamente": "Inténtelo de nuevo.",
       "erro_titulo": "Error",
       "impossivel_abrir_link": "No se pudo abrir el enlace proporcionado.",
-      "link_invalido": "El enlace ingresado no es válido."
+      "link_invalido": "El enlace ingresado no es válido.",
+      "erro_sair": "No se ha podido cerrar la sesión. Inténtalo de nuevo.",
+      "cliente_para_avaliar": "Inicia sesión como cliente para dejar una reseña.",
+      "avaliar_proprio": "No puedes valorar tu propio perfil.",
+      "entrar_para_mensagem": "Inicia sesión para enviar un mensaje.",
+      "profissional_nao_identificado": "No se ha podido identificar al profesional.",
+      "mensagem_propria": "No puedes enviarte mensajes a ti mismo."
     },
     "modal": {
       "quantas_estrelas": "¿Cuántas estrellas deseas dar?",
       "escreva_comentario": "Escribe un comentario",
       "placeholder_experiencia": "Cuéntanos cómo fue tu experiencia con este profesional...",
       "submeter_btn": "Enviar Evaluación"
-    }
+    },
+    "localizacao_vazia": "Ubicación sin indicar",
+    "descricao_vazia": "Este profesional aún no ha añadido una descripción.",
+    "campo_vazio": "Sin indicar"
   },
   "editar_perfil": {
     "aba_titulo": "Editar Perfil",
@@ -244,7 +332,10 @@
       "pedreiro": "Albañil",
       "pintura": "Pintura",
       "programacao": "Web Design y Programación",
-      "outros": "Otros"
+      "outros": "Otros",
+      "artesanato": "Artesanía",
+      "limpeza": "Limpiezas",
+      "mercado_talho": "Mercado o carnicería"
     },
     "url_site": "URL del sitio web",
     "redes_sociais": "Redes Sociales",
@@ -373,7 +464,11 @@
       "pedreiro": "Albañil",
       "pintura": "Pintura",
       "programacao": "Web Design y Programación",
-      "outros": "Otros"
+      "outros": "Otros",
+      "artesanato": "Artesanía",
+      "limpeza": "Limpiezas",
+      "organizacao": "Organización de Eventos",
+      "mercado_talho": "Mercado o carnicería"
     },
     "idiomas": {
       "en": "Inglés",
@@ -391,6 +486,17 @@
     "abas_cliente": {
       "explorar": "Explorar",
       "minha_conta": "Mi Cuenta"
-    }    
+    },
+    "alertas": {
+      "confirmar_sair": "¿Quieres salir de la aplicación?",
+      "erro_bloquear": "No se ha podido bloquear la aplicación. Inténtalo de nuevo."
+    }
+  },
+  "abas_cliente": {
+    "explorar": "Explorar",
+    "minha_conta": "Mi cuenta"
+  },
+  "comum": {
+    "voltar": "Volver"
   }
 }

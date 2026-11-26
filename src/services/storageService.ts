@@ -23,7 +23,7 @@ export async function uploadImagem(
     const arrayBuffer = decode(base64Data);
 
     // Executa o upload direto para o teu Bucket público
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from("imagens-prestadores")
       .upload(caminhoCompleto, arrayBuffer, {
         contentType: "image/jpeg",

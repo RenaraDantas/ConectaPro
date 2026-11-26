@@ -17,7 +17,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   },
 });
 
-// Garante que a sessão do Supabase se mantém atualizada quando a app muda de plano de fundo
+
 AppState.addEventListener("change", (state) => {
   if (state === "active") {
     supabase.auth.startAutoRefresh();
@@ -25,3 +25,23 @@ AppState.addEventListener("change", (state) => {
     supabase.auth.stopAutoRefresh();
   }
 });
+
+type ConfirmacaoLoginSenha = (usuarioId: string) => void;
+
+const ouvintesLoginSenha = new Set<ConfirmacaoLoginSenha>();
+
+export function confirmarLoginComSenha(usuarioId: string) {
+  ouvintesLoginSenha.forEach((ouvinte) => {
+    ouvinte(usuarioId);
+  });
+}
+
+export function ouvirLoginComSenha(
+  ouvinte: ConfirmacaoLoginSenha
+) {
+  ouvintesLoginSenha.add(ouvinte);
+
+  return () => {
+    ouvintesLoginSenha.delete(ouvinte);
+  };
+}

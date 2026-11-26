@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "消息",
+    "aba_editar": "编辑个人资料",
+    "titulo": "我的消息",
+    "subtitulo": "与客户的对话",
+    "carregando": "正在加载对话列表…",
+    "erro_carregar": "无法加载对话列表。",
+    "tentar_novamente": "重试",
+    "sem_conversas": "暂无对话",
+    "descricao_vazia": "客户的消息会显示在这里。",
+    "fotografia": "照片",
+    "sem_mensagens": "暂无消息。",
+    "conversa": "对话",
+    "cliente": "客户",
+    "profissional": "专业人士",
+    "carregando_conversa": "正在加载对话…",
+    "erro_abrir": "无法打开此对话。",
+    "escreva": "输入消息…",
+    "primeira_mensagem": "发送第一条消息吧！",
+    "erro_enviar": "无法发送消息。",
+    "acesso_fotos": "请允许访问照片以发送图片。",
+    "formato": "请选择 JPG、PNG 或 WebP 格式的照片。",
+    "tamanho": "请选择不超过 5 MB 的照片。",
+    "erro_enviar_foto": "无法发送照片。",
+    "erro_abrir_foto": "无法打开照片。",
+    "erro_carregar_foto": "无法加载照片。",
+    "ampliar_foto": "放大照片",
+    "fechar_foto": "关闭照片"
+  },
+  "biometria": {
+    "entrar_senha": "请使用密码登录以继续。",
+    "conta_diferente": "账号不一致",
+    "indisponivel": "生物识别不可用",
+    "configurar": "请在设备设置中设置指纹或面部识别。",
+    "falha": "无法验证你的身份。",
+    "ativar_pergunta": "启用生物识别验证？",
+    "ativar_descricao": "使用指纹或面部识别访问 ConectaPro。",
+    "agora_nao": "暂不启用",
+    "ativar": "启用生物识别",
+    "ativada": "已启用生物识别",
+    "falha_ativar": "无法启用生物识别，请重试。",
+    "conta_nao_identificada": "无法识别账号。",
+    "falha_escolha": "无法保存你的选择，请重试。",
+    "falha_seguranca": "无法确认当前会话的安全性。",
+    "bloqueio_temporario": "ConectaPro 访问暂时受限，请重启应用后重试。",
+    "verificar_sessao": "正在验证会话…",
+    "sair": "退出登录",
+    "desativada": "生物识别已关闭",
+    "autenticar": "在 ConectaPro 中验证身份",
+    "cancelar": "取消",
+    "codigo_dispositivo": "使用设备密码"
+  },
   "select_language": "选择你的语言",
   "landing": {
     "frase_animada": "适合您的专业人员，使用您的语言。",
@@ -10,7 +62,26 @@
     "ja_tem_conta": "已经有帐户了吗？ ",
     "entre_aqui": "点击此处登录。"
   },
+  "nova_senha": {
+    "titulo": "重置密码",
+    "subtitulo_codigo": "请输入发送到 {{email}} 的 8 位验证码，并设置新密码。",
+    "placeholder_codigo": "8 位验证码",
+    "placeholder_nova": "新密码",
+    "placeholder_confirmar": "确认密码",
+    "a_guardar": "正在验证…",
+    "botao_atualizar": "更改密码",
+    "alertas": {
+      "email_nao_identificado": "请返回登录页面并输入电子邮箱地址。",
+      "codigo_invalido": "请输入收到的完整 8 位验证码。",
+      "minimo_caracteres": "密码至少需要 6 个字符。",
+      "nao_coincidem": "两次输入的密码不一致。",
+      "atualizada": "密码已更新",
+      "erro_codigo": "验证码无效或已过期，请重新获取。",
+      "erro_atualizar": "无法更新密码，请重试。"
+    }
+  },
   "login": {
+    "esqueceu_senha": "忘记密码？",
     "entrar": "登录",
     "acesse_conta": "使用电子邮件和密码访问您的帐户。",
     "email": "电子邮件",
@@ -19,6 +90,11 @@
     "nao_tem_conta": "还没有帐户吗？ ",
     "retornar": "返回。",
     "alertas": {
+      "atencao": "提示",
+      "digite_email_recuperacao": "请输入电子邮箱地址以获取找回密码的验证码。",
+      "email_enviado": "验证码已发送",
+      "verifique_caixa_entrada": "我们已向你的电子邮箱发送了 8 位验证码。",
+      "erro_recuperar": "无法发送验证码，请重试。",
       "erro": "错误",
       "preencha_campos": "请填写所有字段。",
       "usuario_nao_encontrado": "找不到用户。",
@@ -126,7 +202,9 @@
       "pedreiro": "泥瓦工",
       "pintura": "油漆工",
       "programacao": "网页设计与编程",
-      "outros": "其他"
+      "outros": "其他",
+      "artesanato": "手工艺",
+      "mercado_talho": "食品杂货店或肉铺"
     },
     "alertas": {
       "permissao_necessaria": "需要权限",
@@ -192,14 +270,23 @@
       "tente_novamente": "请重试。",
       "erro_titulo": "错误",
       "impossivel_abrir_link": "无法打开提供的链接。",
-      "link_invalido": "输入的链接无效。"
+      "link_invalido": "输入的链接无效。",
+      "erro_sair": "无法退出登录，请重试。",
+      "cliente_para_avaliar": "请以客户身份登录后再评价。",
+      "avaliar_proprio": "你不能评价自己的个人资料。",
+      "entrar_para_mensagem": "请登录后再发送消息。",
+      "profissional_nao_identificado": "无法识别该专业人士。",
+      "mensagem_propria": "你不能给自己发送消息。"
     },
     "modal": {
       "quantas_estrelas": "您想给多少颗星？",
       "escreva_comentario": "写下评语",
       "placeholder_experiencia": "分享您与这位专业人员的合作体验...",
       "submeter_btn": "提交评价"
-    }
+    },
+    "localizacao_vazia": "未填写地点",
+    "descricao_vazia": "这位专业人士尚未添加简介。",
+    "campo_vazio": "未填写"
   },
   "editar_perfil": {
     "aba_titulo": "编辑个人资料",
@@ -240,7 +327,9 @@
       "pedreiro": "泥瓦工",
       "pintura": "油漆工",
       "programacao": "网页设计与编程",
-      "outros": "其他"
+      "outros": "其他",
+      "artesanato": "手工艺",
+      "mercado_talho": "食品杂货店或肉铺"
     },
     "url_site": "网站 URL",
     "redes_sociais": "社交媒体",
@@ -369,11 +458,39 @@
       "pedreiro": "泥瓦工",
       "pintura": "油漆工",
       "programacao": "网页设计与编程",
-      "outros": "其他"
+      "outros": "其他",
+      "artesanato": "手工艺",
+      "limpeza": "清洁",
+      "organizacao": "活动策划",
+      "mercado_talho": "食品杂货店或肉铺"
     },
     "abas_cliente": {
       "explorar": "探索",
       "minha_conta": "我的账户"
+    },
+    "alertas": {
+      "confirmar_sair": "你要退出应用吗？",
+      "erro_bloquear": "无法锁定应用，请重试。"
+    },
+    "idiomas": {
+      "en": "英语",
+      "es": "西班牙语",
+      "fr": "法语",
+      "hi": "印地语",
+      "it": "意大利语",
+      "zh": "普通话",
+      "ro": "罗马尼亚语",
+      "pt": "葡萄牙语",
+      "ru": "俄语",
+      "uk": "乌克兰语",
+      "ur": "乌尔都语"
     }
+  },
+  "abas_cliente": {
+    "explorar": "探索",
+    "minha_conta": "我的账号"
+  },
+  "comum": {
+    "voltar": "返回"
   }
 }

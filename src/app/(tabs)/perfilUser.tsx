@@ -19,6 +19,7 @@ import {
 } from "react-native";
 import { Button } from "../../components/button";
 import { Input } from "../../components/input";
+import { PrivacyNoticeLink } from "../../components/privacyNotice";
 import { supabase } from "../../services/supabase";
 import { useTranslation } from "react-i18next";
 
@@ -121,7 +122,7 @@ export default function PerfilUserUnificado() {
 
         const nomeArquivo = `${idUsuario}_avatar_${Date.now()}.jpg`;
 
-        const { data: uploadData, error: uploadError } = await supabase.storage
+        const { error: uploadError } = await supabase.storage
           .from("avatars")
           .upload(nomeArquivo, decode(base64), {
             contentType: "image/jpeg",
@@ -160,7 +161,7 @@ export default function PerfilUserUnificado() {
       console.error("Erro ao salvar:", error.message || error);
       Alert.alert(
         t('perfil_user.alertas.erro_titulo'),
-        error.message || t('perfil_user.alertas.erro_guardar')
+        t('perfil_user.alertas.erro_guardar')
       );
     } finally {
       setSalvando(false);
@@ -329,6 +330,8 @@ export default function PerfilUserUnificado() {
             </Pressable>
           )}
 
+          <PrivacyNoticeLink />
+
           <Modal
             visible={modalExcluirVisivel}
             animationType="fade"
@@ -459,14 +462,6 @@ const styles = StyleSheet.create({
     color: "#1e293b",
     textAlign: "center",
     marginBottom: 19,
-  },
-  sectionSubtitle: {
-    fontSize: 15,
-    color: "#64748b",
-    lineHeight: 22,
-    textAlign: "center",
-    marginBottom: 24,
-    paddingHorizontal: 10,
   },
   form: {
     gap: 16,

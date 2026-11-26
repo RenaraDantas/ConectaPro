@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "پیغامات",
+    "aba_editar": "پروفائل میں ترمیم",
+    "titulo": "میرے پیغامات",
+    "subtitulo": "اپنے گاہکوں کے ساتھ گفتگو",
+    "carregando": "گفتگو لوڈ ہو رہی ہے…",
+    "erro_carregar": "گفتگو لوڈ نہیں ہو سکی۔",
+    "tentar_novamente": "دوبارہ کوشش کریں",
+    "sem_conversas": "ابھی کوئی گفتگو نہیں ہے",
+    "descricao_vazia": "آپ کے گاہکوں کے پیغامات یہاں ظاہر ہوں گے۔",
+    "fotografia": "تصویر",
+    "sem_mensagens": "ابھی کوئی پیغام نہیں ہے۔",
+    "conversa": "گفتگو",
+    "cliente": "گاہک",
+    "profissional": "پیشہ ور",
+    "carregando_conversa": "گفتگو لوڈ ہو رہی ہے…",
+    "erro_abrir": "یہ گفتگو نہیں کھولی جا سکی۔",
+    "escreva": "پیغام لکھیں…",
+    "primeira_mensagem": "پہلا پیغام بھیجیں!",
+    "erro_enviar": "پیغام نہیں بھیجا جا سکا۔",
+    "acesso_fotos": "تصویر بھیجنے کے لیے تصاویر تک رسائی کی اجازت دیں۔",
+    "formato": "JPG، PNG یا WebP تصویر منتخب کریں۔",
+    "tamanho": "زیادہ سے زیادہ 5 MB کی تصویر منتخب کریں۔",
+    "erro_enviar_foto": "تصویر نہیں بھیجی جا سکی۔",
+    "erro_abrir_foto": "تصویر نہیں کھولی جا سکی۔",
+    "erro_carregar_foto": "تصویر لوڈ نہیں ہو سکی۔",
+    "ampliar_foto": "تصویر بڑی کریں",
+    "fechar_foto": "تصویر بند کریں"
+  },
+  "biometria": {
+    "entrar_senha": "جاری رکھنے کے لیے اپنے پاس ورڈ سے سائن اِن کریں۔",
+    "conta_diferente": "مختلف اکاؤنٹ",
+    "indisponivel": "بایومیٹرک سہولت دستیاب نہیں ہے",
+    "configurar": "آلے کی ترتیبات میں فنگر پرنٹ یا چہرے کی شناخت ترتیب دیں۔",
+    "falha": "آپ کی شناخت کی تصدیق نہیں ہو سکی۔",
+    "ativar_pergunta": "بایومیٹرک تصدیق فعال کریں؟",
+    "ativar_descricao": "ConectaPro تک رسائی کے لیے فنگر پرنٹ یا چہرے کی شناخت استعمال کریں۔",
+    "agora_nao": "ابھی نہیں",
+    "ativar": "بایومیٹرک سہولت فعال کریں",
+    "ativada": "بایومیٹرک سہولت فعال ہو گئی",
+    "falha_ativar": "بایومیٹرک سہولت فعال نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+    "conta_nao_identificada": "اکاؤنٹ کی شناخت نہیں ہو سکی۔",
+    "falha_escolha": "آپ کا انتخاب محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "falha_seguranca": "سیشن کی سکیورٹی کی تصدیق نہیں ہو سکی۔",
+    "bloqueio_temporario": "ConectaPro تک رسائی عارضی طور پر بند ہے۔ دوبارہ کوشش کرنے کے لیے ایپ دوبارہ کھولیں۔",
+    "verificar_sessao": "سیشن کی جانچ جاری ہے…",
+    "sair": "سائن آؤٹ کریں",
+    "desativada": "بایومیٹرک سہولت غیر فعال ہے",
+    "autenticar": "ConectaPro میں اپنی شناخت کی تصدیق کریں",
+    "cancelar": "منسوخ کریں",
+    "codigo_dispositivo": "آلے کا پاس کوڈ استعمال کریں"
+  },
   "select_language": "اپنی زبان منتخب کریں",
   "landing": {
     "frase_animada": "آپ کی زبان میں صحیح پیشہ ور۔",
@@ -10,7 +62,26 @@
     "ja_tem_conta": "کیا آپ کا پہلے سے ہی اکاؤنٹ ہے؟ ",
     "entre_aqui": "یہاں سائن ان کریں۔"
   },
+  "nova_senha": {
+    "titulo": "پاس ورڈ ری سیٹ کریں",
+    "subtitulo_codigo": "{{email}} پر بھیجا گیا 8 ہندسوں کا کوڈ درج کریں اور نیا پاس ورڈ منتخب کریں۔",
+    "placeholder_codigo": "8 ہندسوں کا کوڈ",
+    "placeholder_nova": "نیا پاس ورڈ",
+    "placeholder_confirmar": "پاس ورڈ کی تصدیق کریں",
+    "a_guardar": "جانچ جاری ہے…",
+    "botao_atualizar": "پاس ورڈ بدلیں",
+    "alertas": {
+      "email_nao_identificado": "لاگ اِن اسکرین پر واپس جائیں اور اپنا ای میل پتہ درج کریں۔",
+      "codigo_invalido": "موصول ہونے والے کوڈ کے تمام 8 ہندسے درج کریں۔",
+      "minimo_caracteres": "پاس ورڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔",
+      "nao_coincidem": "پاس ورڈ ایک جیسے نہیں ہیں۔",
+      "atualizada": "پاس ورڈ اپ ڈیٹ ہو گیا",
+      "erro_codigo": "کوڈ غلط ہے یا اس کی مدت ختم ہو گئی ہے۔ نیا کوڈ طلب کریں۔",
+      "erro_atualizar": "پاس ورڈ اپ ڈیٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
+    }
+  },
   "login": {
+    "esqueceu_senha": "پاس ورڈ بھول گئے؟",
     "entrar": "سائن ان کریں",
     "acesse_conta": "ای میل اور پاس ورڈ کے ساتھ اپنے اکاؤنٹ تک رسائی حاصل کریں۔",
     "email": "ای میل",
@@ -19,6 +90,11 @@
     "nao_tem_conta": "کیا اکاؤنٹ نہیں ہے؟ ",
     "retornar": "واپس جائیں۔",
     "alertas": {
+      "atencao": "توجہ دیں",
+      "digite_email_recuperacao": "بازیابی کوڈ حاصل کرنے کے لیے اپنا ای میل پتہ درج کریں۔",
+      "email_enviado": "کوڈ بھیج دیا گیا",
+      "verifique_caixa_entrada": "ہم نے آپ کے ای میل پر 8 ہندسوں کا کوڈ بھیجا ہے۔",
+      "erro_recuperar": "کوڈ نہیں بھیجا جا سکا۔ دوبارہ کوشش کریں۔",
       "erro": "غلطی",
       "preencha_campos": "براہ کرم تمام خانے پر کریں۔",
       "usuario_nao_encontrado": "صارف نہیں ملا۔",
@@ -126,7 +202,10 @@
       "pedreiro": "راج مزدور",
       "pintura": "رنگ و روغن",
       "programacao": "ویب ڈیزائننگ اور پروگرامنگ",
-      "outros": "دیگر"
+      "outros": "دیگر",
+      "artesanato": "دستکاری",
+      "limpeza": "صفائی ستھرائی",
+      "mercado_talho": "کریانے یا قصاب کی دکان"
     },
     "alertas": {
       "permissao_necessaria": "اجازت درکار ہے",
@@ -192,14 +271,23 @@
       "tente_novamente": "براہ کرم دوبارہ کوشش کریں۔",
       "erro_titulo": "غلطی",
       "impossivel_abrir_link": "فراہم کردہ لنک کھولنا ممکن نہیں ہو سکا۔",
-      "link_invalido": "درج کردہ لنک غیر درست ہے۔"
+      "link_invalido": "درج کردہ لنک غیر درست ہے۔",
+      "erro_sair": "سائن آؤٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+      "cliente_para_avaliar": "جائزہ دینے کے لیے گاہک کے طور پر سائن اِن کریں۔",
+      "avaliar_proprio": "آپ اپنی پروفائل پر جائزہ نہیں دے سکتے۔",
+      "entrar_para_mensagem": "پیغام بھیجنے کے لیے سائن اِن کریں۔",
+      "profissional_nao_identificado": "پیشہ ور کی شناخت نہیں ہو سکی۔",
+      "mensagem_propria": "آپ خود کو پیغام نہیں بھیج سکتے۔"
     },
     "modal": {
       "quantas_estrelas": "آپ کتنے ستارے دینا چاہتے ہیں؟",
       "escreva_comentario": "ایک تبصرہ لکھیں",
       "placeholder_experiencia": "ہمیں بتائیں کہ اس پیشہ ور کے ساتھ آپ کا تجربہ کیسا رہا...",
       "submeter_btn": "جائزہ جمع کروائیں"
-    }
+    },
+    "localizacao_vazia": "مقام درج نہیں ہے",
+    "descricao_vazia": "اس پیشہ ور نے ابھی کوئی تعارف شامل نہیں کیا۔",
+    "campo_vazio": "درج نہیں ہے"
   },
   "editar_perfil": {
     "aba_titulo": "پروفائل میں ترمیم",
@@ -240,7 +328,10 @@
       "pedreiro": "راج مزدور",
       "pintura": "رنگ و روغن",
       "programacao": "ویب ڈیزائننگ اور پروگرامنگ",
-      "outros": "دیگر"
+      "outros": "دیگر",
+      "artesanato": "دستکاری",
+      "limpeza": "صفائی ستھرائی",
+      "mercado_talho": "کریانے یا قصاب کی دکان"
     },
     "url_site": "ویب سائٹ کا یو آر ایل (URL)",
     "redes_sociais": "سوشل میڈیا",
@@ -369,7 +460,11 @@
       "pedreiro": "راج مزدور",
       "pintura": "رنگ و روغن",
       "programacao": "ویب ڈیزائننگ اور پروگرامنگ",
-      "outros": "دیگر"
+      "outros": "دیگر",
+      "artesanato": "دستکاری",
+      "limpeza": "صفائی ستھرائی",
+      "organizacao": "تقریبات کا انتظام",
+      "mercado_talho": "کریانے یا قصاب کی دکان"
     },
     "idiomas": {
       "en": "انگریزی",
@@ -387,6 +482,17 @@
     "abas_cliente": {
       "explorar": "تلاش کریں",
       "minha_conta": "میرا اکاؤنٹ"
+    },
+    "alertas": {
+      "confirmar_sair": "کیا آپ ایپ سے باہر نکلنا چاہتے ہیں؟",
+      "erro_bloquear": "ایپ لاک نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
     }
+  },
+  "abas_cliente": {
+    "explorar": "تلاش کریں",
+    "minha_conta": "میرا اکاؤنٹ"
+  },
+  "comum": {
+    "voltar": "واپس"
   }
 }

@@ -1,4 +1,56 @@
 {
+  "chat": {
+    "aba_mensagens": "Messages",
+    "aba_editar": "Edit Profile",
+    "titulo": "My messages",
+    "subtitulo": "Conversations with your clients",
+    "carregando": "Loading conversations…",
+    "erro_carregar": "Unable to load conversations.",
+    "tentar_novamente": "Try again",
+    "sem_conversas": "No conversations yet",
+    "descricao_vazia": "Messages from your clients will appear here.",
+    "fotografia": "Photo",
+    "sem_mensagens": "No messages yet.",
+    "conversa": "Conversation",
+    "cliente": "Client",
+    "profissional": "Professional",
+    "carregando_conversa": "Loading conversation…",
+    "erro_abrir": "Unable to open this conversation.",
+    "escreva": "Write a message…",
+    "primeira_mensagem": "Send the first message!",
+    "erro_enviar": "Unable to send the message.",
+    "acesso_fotos": "Allow access to your photos to send an image.",
+    "formato": "Choose a JPG, PNG or WebP photo.",
+    "tamanho": "Choose a photo up to 5 MB.",
+    "erro_enviar_foto": "Unable to send the photo.",
+    "erro_abrir_foto": "Unable to open the photo.",
+    "erro_carregar_foto": "Unable to load the photo.",
+    "ampliar_foto": "Enlarge photo",
+    "fechar_foto": "Close photo"
+  },
+  "biometria": {
+    "entrar_senha": "Sign in with your password to continue.",
+    "conta_diferente": "Different account",
+    "indisponivel": "Biometrics unavailable",
+    "configurar": "Set up fingerprint or face recognition in your device settings.",
+    "falha": "We could not authenticate you.",
+    "ativar_pergunta": "Enable biometric authentication?",
+    "ativar_descricao": "Use your fingerprint or face recognition to access ConectaPro.",
+    "agora_nao": "Not now",
+    "ativar": "Enable biometrics",
+    "ativada": "Biometrics enabled",
+    "falha_ativar": "We could not enable biometrics. Try again.",
+    "conta_nao_identificada": "We could not identify the account.",
+    "falha_escolha": "We could not save your choice. Try again.",
+    "falha_seguranca": "We could not verify the security of your session.",
+    "bloqueio_temporario": "Access to ConectaPro is temporarily blocked. Restart the app to try again.",
+    "verificar_sessao": "Checking your session…",
+    "sair": "Sign out",
+    "desativada": "Biometrics disabled",
+    "autenticar": "Authenticate in ConectaPro",
+    "cancelar": "Cancel",
+    "codigo_dispositivo": "Use device passcode"
+  },
   "select_language": "Select your language",
   "buscar": "Search Providers",
   "servico": "Type of service",
@@ -14,7 +66,26 @@
     "ja_tem_conta": "Already have an account? ",
     "entre_aqui": "Sign in here."
   },
+  "nova_senha": {
+    "titulo": "Reset password",
+    "subtitulo_codigo": "Enter the 8-digit code sent to {{email}} and choose a new password.",
+    "placeholder_codigo": "8-digit code",
+    "placeholder_nova": "New password",
+    "placeholder_confirmar": "Confirm password",
+    "a_guardar": "Verifying…",
+    "botao_atualizar": "Change password",
+    "alertas": {
+      "email_nao_identificado": "Go back to sign-in and enter your email address.",
+      "codigo_invalido": "Enter all 8 digits of the code you received.",
+      "minimo_caracteres": "Your password must be at least 6 characters long.",
+      "nao_coincidem": "The passwords do not match.",
+      "atualizada": "Password updated",
+      "erro_codigo": "The code is invalid or has expired. Request a new code.",
+      "erro_atualizar": "We could not update your password. Try again."
+    }
+  },
   "login": {
+    "esqueceu_senha": "Forgot your password?",
     "entrar": "Sign In",
     "acesse_conta": "Access your account with email and password.",
     "email": "Email",
@@ -23,6 +94,11 @@
     "nao_tem_conta": "Don't have an account? ",
     "retornar": "Go back.",
     "alertas": {
+      "atencao": "Attention",
+      "digite_email_recuperacao": "Enter your email address to receive a recovery code.",
+      "email_enviado": "Code sent",
+      "verifique_caixa_entrada": "We sent an 8-digit code to your email address.",
+      "erro_recuperar": "We could not send the code. Try again.",
       "erro": "Error",
       "preencha_campos": "Please fill in all fields.",
       "usuario_nao_encontrado": "User not found.",
@@ -130,7 +206,10 @@
       "pedreiro": "Bricklayer",
       "pintura": "Painting",
       "programacao": "Web Design & Programming",
-      "outros": "Others"
+      "outros": "Others",
+      "artesanato": "Crafts",
+      "organizacao_eventos": "Event Organization",
+      "mercado_talho": "Groceries or butcher shop"
     },
     "alertas": {
       "permissao_necessaria": "Permission required",
@@ -197,14 +276,23 @@
       "tente_novamente": "Please try again.",
       "erro_titulo": "Error",
       "impossivel_abrir_link": "Could not open the provided link.",
-      "link_invalido": "The entered link is invalid."
+      "link_invalido": "The entered link is invalid.",
+      "erro_sair": "We could not sign you out. Try again.",
+      "cliente_para_avaliar": "Sign in as a client to leave a review.",
+      "avaliar_proprio": "You cannot review your own profile.",
+      "entrar_para_mensagem": "Sign in to send a message.",
+      "profissional_nao_identificado": "We could not identify the professional.",
+      "mensagem_propria": "You cannot send messages to yourself."
     },
     "modal": {
       "quantas_estrelas": "How many stars would you like to give?",
       "escreva_comentario": "Write a comment",
       "placeholder_experiencia": "Tell us about your experience with this professional...",
       "submeter_btn": "Submit Review"
-    }
+    },
+    "localizacao_vazia": "Location not provided",
+    "descricao_vazia": "This professional has not added a description yet.",
+    "campo_vazio": "Not provided"
   },
   "editar_perfil": {
     "aba_titulo": "Edit Profile",
@@ -245,7 +333,10 @@
       "pedreiro": "Bricklayer",
       "pintura": "Painting",
       "programacao": "Web Design & Programming",
-      "outros": "Others"
+      "outros": "Others",
+      "artesanato": "Crafts",
+      "organizacao_eventos": "Event Organization",
+      "mercado_talho": "Groceries or butcher shop"
     },
     "url_site": "Website URL",
     "redes_sociais": "Social Media",
@@ -374,7 +465,9 @@
       "pedreiro": "Bricklayer",
       "pintura": "Painting",
       "programacao": "Web Design & Programming",
-      "outros": "Others"
+      "outros": "Others",
+      "artesanato": "Crafts",
+      "mercado_talho": "Groceries or butcher shop"
     },
     "idiomas": {
       "en": "English",
@@ -392,6 +485,17 @@
     "abas_cliente": {
       "explorar": "Explore",
       "minha_conta": "My Account"
+    },
+    "alertas": {
+      "confirmar_sair": "Do you want to leave the app?",
+      "erro_bloquear": "We could not lock the app. Try again."
     }
+  },
+  "abas_cliente": {
+    "explorar": "Explore",
+    "minha_conta": "My Account"
+  },
+  "comum": {
+    "voltar": "Back"
   }
 }

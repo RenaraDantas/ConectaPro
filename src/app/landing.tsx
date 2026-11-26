@@ -147,9 +147,6 @@ const styles = StyleSheet.create({
     color: "#2c72a8",
     fontWeight: "bold",
   },
-  contentWrapper: {
-    width: "100%",
-  },
   headerSection: {
     alignItems: "center",
     marginBottom: 28
