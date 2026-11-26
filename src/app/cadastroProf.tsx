@@ -389,8 +389,6 @@ export default function CadastroProf() {
           <Text style={styles.title}>{t('cadastro_prof.titulo')}</Text>
           <Text style={styles.subtittle}>{t('cadastro_prof.subtitulo')}</Text>
 
-          <PrivacyNoticeLink />
-
           <View style={styles.form}>
             <Input icon="user" placeholder={t('cadastro_prof.nome_completo')} value={nome} onChangeText={setNome} />
             <Input icon="briefcase" placeholder={t('cadastro_prof.nome_empresa')} value={nomeEmpresa} onChangeText={setNomeEmpresa} />

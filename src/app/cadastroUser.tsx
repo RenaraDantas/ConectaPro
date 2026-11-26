@@ -16,12 +16,12 @@ import {
   View,
 } from "react-native";
 import CountryPicker, { Country, CountryCode, getCountryName } from "react-native-country-picker-modal";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../components/button";
 import { Input } from "../components/input";
-import { PrivacyNotice, PrivacyNoticeLink } from "../components/privacyNotice";
-import { PRIVACY_NOTICE_LANGUAGE, PRIVACY_NOTICE_VERSION } from "../utils/privacyNotice";
+import { PrivacyNotice } from "../components/privacyNotice";
 import { supabase } from "../services/supabase";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { PRIVACY_NOTICE_LANGUAGE, PRIVACY_NOTICE_VERSION } from "../utils/privacyNotice";
 
 export default function Cadastro() {
   const { i18n, t } = useTranslation();
@@ -248,8 +248,6 @@ export default function Cadastro() {
           <Text style={styles.subtittle}>
             {t('cadastro_user.subtitulo')}
           </Text>
-
-          <PrivacyNoticeLink />
 
           <View style={styles.form}>
             <Input icon="user" placeholder={t('cadastro_user.nome_completo')} onChangeText={setNome} value={nome} />
