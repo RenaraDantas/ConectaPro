@@ -24,9 +24,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../components/button";
 import { Input } from "../components/input";
-import { PrivacyNotice, PrivacyNoticeLink } from "../components/privacyNotice";
+import { PrivacyNotice } from "../components/privacyNotice";
+import { removerBloqueioManual, removerPerfilEncerrado } from "../services/biometriaService";
+import { confirmarLoginComSenha, supabase } from "../services/supabase";
 import { PRIVACY_NOTICE_LANGUAGE, PRIVACY_NOTICE_VERSION } from "../utils/privacyNotice";
-import { supabase } from "../services/supabase";
 
 export default function CadastroProf() {
   const { t } = useTranslation();
@@ -341,6 +342,21 @@ export default function CadastroProf() {
           }
         }
       }
+
+      const {
+        data: { session },
+        error: erroSessao,
+      } = await supabase.auth.getSession();
+
+      if (erroSessao) throw erroSessao;
+
+      if (session?.user.id !== uuidUsuario) {
+        throw new Error(t("cadastro_prof.alertas.falha_credenciais"));
+      }
+
+      await removerBloqueioManual();
+      await removerPerfilEncerrado();
+      confirmarLoginComSenha(uuidUsuario);
 
       router.replace({
         pathname: "/(tabsProf)/perfilProf",

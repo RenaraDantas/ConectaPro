@@ -12,6 +12,7 @@ import {
   LayoutChangeEvent,
   Linking,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -700,8 +701,19 @@ export default function PerfilProfissional() {
             transparent={true}
             onRequestClose={() => setModalAvaliarVisivel(false)}
           >
-            <View style={styles.modalOverlay}>
-              <View style={styles.modalContent}>
+            <KeyboardAvoidingView
+              style={styles.modalOverlay}
+              behavior={Platform.OS === "ios" ? "padding" : "height"}
+            >
+              <ScrollView
+                style={styles.modalContent}
+                contentContainerStyle={{
+                  padding: 24,
+                  paddingBottom: Math.max(24, insets.bottom + 12),
+                  gap: 16,
+                }}
+                keyboardShouldPersistTaps="handled"
+              >
                 <View style={styles.modalHeader}>
                   <Text style={styles.modalTitle}>{t('perfil_prof.modal_titulo')}</Text>
                   <Pressable onPress={() => setModalAvaliarVisivel(false)}>
@@ -747,8 +759,8 @@ export default function PerfilProfissional() {
                     <Text style={styles.btnEnviarAvaliacaoText}>{t('perfil_prof.modal.submeter_btn')}</Text>
                   )}
                 </Pressable>
-              </View>
-            </View>
+              </ScrollView>
+            </KeyboardAvoidingView>
           </Modal>
           <VisualizadorImagem
             visivel={imagemAmpliada !== null}
@@ -1047,8 +1059,10 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    padding: 24,
-    gap: 16
+    maxHeight: "90%",
+    flexGrow: 0,
+    flexShrink: 1,
+    overflow: "hidden",
   },
   modalHeader: {
     flexDirection: "row",

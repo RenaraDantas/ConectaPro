@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "960213229874",
+    "project_id": "conectapro-d1b44",
+    "storage_bucket": "conectapro-d1b44.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:960213229874:android:4288cdec1beb41e3cf772b",
+        "android_client_info": {
+          "package_name": "com.conectapro.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCI69K40_imPlc1I83S6tI3nlX8dtHZveE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
