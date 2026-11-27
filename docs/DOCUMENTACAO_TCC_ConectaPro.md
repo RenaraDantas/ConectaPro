@@ -12,8 +12,8 @@
 | Repositório | [RenaraDantas/ConectaPro](https://github.com/RenaraDantas/ConectaPro/tree/master) |
 | Versão de referência | [Commit 2f38048](https://github.com/RenaraDantas/ConectaPro/commit/2f38048), com a atualização de notificações Android validada em APK e analisada separadamente do commit |
 | Data de referência | 27 de novembro de 2026 |
-| Autoria | Renara Vargas · [Completar com o nome académico e os demais integrantes, se houver] |
-| Instituição, curso e orientação | [Preencher com os dados oficiais] |
+| Autoria | Renara Vargas Dantas|
+| Unigran Europa, Engenharia de Software |
 
 ## Resumo
 
@@ -476,7 +476,6 @@ A busca regional e a apresentação de idiomas dão suporte à proposta de aprox
 ## 23. Referências
 
 - ConectaPro. Repositório e código de referência. [GitHub · RenaraDantas/ConectaPro, branch master](https://github.com/RenaraDantas/ConectaPro/tree/master)
-- Musicalizar+. Modelo estrutural de documentação de Trabalho de Conclusão de Curso. [GitHub · Documentação Musicalizar+](https://github.com/DarluceReis/MusicalizarPlus/blob/main/docs/DOCUMENTACAO_TCC.md)
 - Expo. Referência da plataforma e da navegação. [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/) · [Expo Router](https://docs.expo.dev/router/introduction/)
 - Expo. Distribuição interna e configuração de notificações. [Distribuição interna com EAS](https://docs.expo.dev/build/internal-distribution/) · [Configuração de notificações push](https://docs.expo.dev/push-notifications/push-notifications-setup/)
 - Supabase. Autenticação, acesso aos dados, eventos e ficheiros. [Supabase Auth](https://supabase.com/docs/guides/auth) · [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Realtime Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes) · [Supabase Storage](https://supabase.com/docs/guides/storage)
