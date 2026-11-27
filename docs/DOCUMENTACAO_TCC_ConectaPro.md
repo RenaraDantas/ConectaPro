@@ -13,7 +13,7 @@
 | Versão de referência | [Commit 2f38048](https://github.com/RenaraDantas/ConectaPro/commit/2f38048), com a atualização de notificações Android validada em APK e analisada separadamente do commit |
 | Data de referência | 27 de novembro de 2026 |
 | Autoria | Renara Vargas Dantas|
-| Unigran Europa, Engenharia de Software |
+| Instituição e Curso |Unigran Europa, Engenharia de Software |
 
 ## Resumo
 
