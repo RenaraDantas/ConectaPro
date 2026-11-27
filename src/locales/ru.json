@@ -9,6 +9,7 @@
     "tentar_novamente": "Попробовать ещё раз",
     "sem_conversas": "У вас пока нет чатов",
     "descricao_vazia": "Сообщения ваших клиентов появятся здесь.",
+    "descricao_vazia_cliente": "Найди специалиста в разделе поиска, чтобы начать разговор.",
     "fotografia": "Фото",
     "sem_mensagens": "Сообщений пока нет.",
     "conversa": "Чат",
@@ -46,7 +47,7 @@
     "bloqueio_temporario": "Доступ к ConectaPro временно заблокирован. Перезапустите приложение и попробуйте ещё раз.",
     "verificar_sessao": "Проверка сеанса…",
     "sair": "Выйти",
-    "desativada": "Биометрия отключена",
+    "desativada": "Выйти",
     "autenticar": "Подтвердите личность в ConectaPro",
     "cancelar": "Отмена",
     "codigo_dispositivo": "Использовать код устройства"

@@ -9,6 +9,7 @@
     "tentar_novamente": "Încearcă din nou",
     "sem_conversas": "Nu ai încă nicio conversație",
     "descricao_vazia": "Mesajele clienților tăi vor apărea aici.",
+    "descricao_vazia_cliente": "Găsește un profesionist în secțiunea Explorează pentru a începe o conversație.",
     "fotografia": "Fotografie",
     "sem_mensagens": "Nu există încă mesaje.",
     "conversa": "Conversație",
@@ -46,7 +47,7 @@
     "bloqueio_temporario": "Accesul la ConectaPro este blocat temporar. Repornește aplicația pentru a încerca din nou.",
     "verificar_sessao": "Se verifică sesiunea…",
     "sair": "Deconectează-te",
-    "desativada": "Biometrie dezactivată",
+    "desativada": "Deconectează-te",
     "autenticar": "Autentifică-te în ConectaPro",
     "cancelar": "Anulează",
     "codigo_dispositivo": "Folosește codul dispozitivului"
@@ -379,7 +380,7 @@
     }
   },
   "perfil_user": {
-    "meu_perfil": "Profilul Meu",
+    "meu_perfil": "PROFILUL MEU",
     "editar_perfil": "Editare Profil",
     "nome_completo": "Nume Complet",
     "placeholder_nome": "Numele tău",

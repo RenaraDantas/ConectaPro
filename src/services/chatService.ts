@@ -9,6 +9,17 @@ export interface Conversa {
   criado_em: string;
 }
 
+export type PerfilMensagens = "cliente" | "profissional";
+
+export interface ResumoConversa {
+  id: string;
+  nomeContacto: string;
+  fotoContacto: string | null;
+  ultimaMensagem: Pick<Mensagem, "conteudo" | "tipo"> | null;
+  dataUltimaMensagem: string;
+  naoLidas: number;
+}
+
 export interface Mensagem {
   id: string;
   conversa_id: string;
@@ -191,18 +202,46 @@ export function subscreverMensagens(
   };
 }
 
-export async function listarConversasProfissional(): Promise<Conversa[]> {
-  const usuario = await obterUsuarioAtual();
-
+export async function listarConversasComResumo(
+  perfil: PerfilMensagens,
+  usuarioId: string
+): Promise<ResumoConversa[]> {
   const { data, error } = await supabase
     .from("conversas")
-    .select("*")
-    .eq("profissional_id", usuario.id)
+    .select("id, cliente_id, profissional_id, criado_em")
+    .eq(`${perfil}_id`, usuarioId)
     .order("criado_em", { ascending: false });
 
   if (error) throw error;
 
-  return (data ?? []) as Conversa[];
+  const resumos = await Promise.all((data ?? []).map(async (conversa) => {
+    const [ultima, naoLidas, contacto] = await Promise.all([
+      supabase.from("mensagens")
+        .select("conteudo, tipo, criado_em")
+        .eq("conversa_id", conversa.id)
+        .order("criado_em", { ascending: false })
+        .order("id", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      contarMensagensNaoLidas(usuarioId, { conversaId: conversa.id }),
+      perfil === "cliente"
+        ? obterContactoProfissional(conversa.profissional_id)
+        : obterNomeCliente(conversa.cliente_id).then((nome) => ({ nome, foto: null })),
+    ]);
+
+    if (ultima.error) throw ultima.error;
+
+    return {
+      id: conversa.id,
+      nomeContacto: contacto.nome,
+      fotoContacto: contacto.foto,
+      ultimaMensagem: ultima.data,
+      dataUltimaMensagem: ultima.data?.criado_em ?? conversa.criado_em,
+      naoLidas,
+    };
+  }));
+
+  return resumos.sort((a, b) => Date.parse(b.dataUltimaMensagem) - Date.parse(a.dataUltimaMensagem));
 }
 
 export async function obterConversa(
@@ -244,34 +283,70 @@ export async function obterNomeCliente(
 export async function obterNomeProfissional(
   profissionalId: string
 ): Promise<string> {
+  const contacto = await obterContactoProfissional(profissionalId);
+  return contacto.nome;
+}
+
+async function obterContactoProfissional(profissionalId: string) {
   const { data, error } = await supabase
     .from("profissionais")
-    .select("nome, nome_empresa")
+    .select("nome, nome_empresa, logo_url")
     .eq("id", profissionalId)
     .single();
 
   if (error) throw error;
 
-  return data.nome_empresa?.trim() ||
-    data.nome?.trim() ||
-    i18n.t("chat.profissional");
+  return {
+    nome: data.nome_empresa?.trim() || data.nome?.trim() || i18n.t("chat.profissional"),
+    foto: data.logo_url?.trim() || null,
+  };
 }
 
 export async function contarMensagensNaoLidas(
-  conversaId: string
+  usuarioId: string,
+  origem: PerfilMensagens | { conversaId: string }
 ): Promise<number> {
-  const usuario = await obterUsuarioAtual();
-
-  const { count, error } = await supabase
+  const perfil = typeof origem === "string" ? origem : null;
+  const consulta = supabase
     .from("mensagens")
-    .select("id", { count: "exact", head: true })
-    .eq("conversa_id", conversaId)
+    .select(perfil ? `id, conversas!inner(${perfil}_id)` : "id", { count: "exact", head: true })
     .is("lida_em", null)
-    .neq("remetente_id", usuario.id);
+    .neq("remetente_id", usuarioId);
+
+  if (typeof origem === "string") {
+    consulta.eq(`conversas.${origem}_id`, usuarioId);
+  } else {
+    consulta.eq("conversa_id", origem.conversaId);
+  }
+
+  const { count, error } = await consulta;
 
   if (error) throw error;
 
   return count ?? 0;
+}
+
+export function acompanharAlteracoesMensagens(
+  canalId: string,
+  atualizar: () => void,
+  destinatarioId?: string
+) {
+  const filtro = {
+    schema: "public",
+    table: "mensagens",
+    ...(destinatarioId && { filter: `remetente_id=neq.${destinatarioId}` }),
+  };
+  const canal = supabase
+    .channel(canalId)
+    .on("postgres_changes", { ...filtro, event: "INSERT" }, atualizar)
+    .on("postgres_changes", { ...filtro, event: "UPDATE" }, atualizar)
+    .subscribe((estado) => {
+      if (estado === "SUBSCRIBED") atualizar();
+    });
+
+  return () => {
+    void supabase.removeChannel(canal);
+  };
 }
 
 export async function enviarImagemChat(

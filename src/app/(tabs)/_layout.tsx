@@ -2,10 +2,12 @@ import { Feather } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useMensagensNaoLidas } from "../../hooks/useMensagensNaoLidas";
 
 export default function TabsLayout() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const mensagensNaoLidas = useMensagensNaoLidas("cliente");
 
   return (
     <Tabs
@@ -33,6 +35,17 @@ export default function TabsLayout() {
           title: t('abas_cliente.explorar', { defaultValue: 'Explorar' }),
           tabBarIcon: ({ color, size }) => (
             <Feather name="search" size={size} color={color as string} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="mensagensCliente"
+        options={{
+          title: t("chat.aba_mensagens"),
+          tabBarBadge: mensagensNaoLidas,
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="message-circle" size={size} color={color as string} />
           ),
         }}
       />

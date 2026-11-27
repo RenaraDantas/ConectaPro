@@ -19,7 +19,7 @@ import {
 } from "react-native";
 import { Button } from "../../components/button";
 import { Input } from "../../components/input";
-import { PrivacyNoticeLink } from "../../components/privacyNotice";
+import { RodapePerfil } from "../../components/rodapePerfil";
 import { supabase } from "../../services/supabase";
 import { useTranslation } from "react-i18next";
 
@@ -236,9 +236,7 @@ export default function PerfilUserUnificado() {
       behavior={Platform.select({ ios: "padding", android: undefined })}
     >
       <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backButton}>
-          <Feather name="arrow-left" size={24} color="#1e293b" />
-        </Pressable>
+        <View style={styles.espacoCabecalho} />
         <Text style={styles.headerTitle}>{editando ? t('perfil_user.editar_perfil') : t('perfil_user.meu_perfil')}</Text>
 
         <Pressable
@@ -330,8 +328,6 @@ export default function PerfilUserUnificado() {
             </Pressable>
           )}
 
-          <PrivacyNoticeLink />
-
           <Modal
             visible={modalExcluirVisivel}
             animationType="fade"
@@ -373,6 +369,7 @@ export default function PerfilUserUnificado() {
             </View>
           </Modal>
         </View>
+        <RodapePerfil mostrarEncerrarSessao={!editando} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -400,21 +397,24 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#e2e8f0",
   },
-  backButton: {
-    padding: 4,
+  espacoCabecalho: {
+    width: 32,
   },
   toggleButton: {
     padding: 6,
   },
   headerTitle: {
+    flex: 1,
+    textAlign: "center",
     fontSize: 18,
     fontWeight: "700",
     color: "#1e293b",
     letterSpacing: 0.5,
   },
   scrollContent: {
+    flexGrow: 1,
     padding: 24,
-    paddingBottom: 40,
+    paddingBottom: 4,
   },
   avatarEditContainer: {
     alignItems: "center",

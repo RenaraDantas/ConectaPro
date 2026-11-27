@@ -9,6 +9,7 @@
     "tentar_novamente": "फिर से कोशिश करें",
     "sem_conversas": "अभी कोई बातचीत नहीं है",
     "descricao_vazia": "आपके ग्राहकों के संदेश यहाँ दिखाई देंगे।",
+    "descricao_vazia_cliente": "बातचीत शुरू करने के लिए एक्सप्लोर में कोई पेशेवर खोजें।",
     "fotografia": "फ़ोटो",
     "sem_mensagens": "अभी कोई संदेश नहीं है।",
     "conversa": "बातचीत",
@@ -46,7 +47,7 @@
     "bloqueio_temporario": "ConectaPro का ऐक्सेस कुछ समय के लिए बंद है। फिर से कोशिश करने के लिए ऐप दोबारा खोलें।",
     "verificar_sessao": "सेशन की जाँच हो रही है…",
     "sair": "साइन आउट करें",
-    "desativada": "बायोमेट्रिक सुविधा बंद है",
+    "desativada": "साइन आउट करें",
     "autenticar": "ConectaPro में पहचान की पुष्टि करें",
     "cancelar": "रद्द करें",
     "codigo_dispositivo": "डिवाइस का पासकोड इस्तेमाल करें"

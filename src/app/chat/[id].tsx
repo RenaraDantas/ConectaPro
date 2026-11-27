@@ -2,11 +2,12 @@ import { useTranslation } from "react-i18next";
 
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
+  AppState,
   FlatList,
   Keyboard,
   KeyboardAvoidingView,
@@ -62,9 +63,29 @@ export default function ChatScreen() {
 
   const listaRef = useRef<FlatList<Mensagem>>(null);
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     let ativo = true;
+    let conversaId: string | undefined;
     let cancelarSubscricao: (() => void) | undefined;
+
+    async function atualizarAoRetomar(idConversa: string) {
+      const recentes = await obterMensagens(idConversa);
+      if (!ativo || AppState.currentState !== "active") return;
+
+      setMensagens((anteriores) => {
+        const porId = new Map(anteriores.map((mensagem) => [mensagem.id, mensagem]));
+        for (const mensagem of recentes) porId.set(mensagem.id, mensagem);
+        return [...porId.values()].sort((a, b) => Date.parse(a.criado_em) - Date.parse(b.criado_em));
+      });
+
+      await marcarMensagensLidas(idConversa);
+    }
+
+    const estadoApp = AppState.addEventListener("change", (estado) => {
+      if (estado === "active" && conversaId) {
+        void atualizarAoRetomar(conversaId).catch(console.error);
+      }
+    });
 
     async function carregarChat() {
       try {
@@ -74,7 +95,7 @@ export default function ChatScreen() {
 
         const usuario = await obterUsuarioAtual();
         const conversaAtual =
-          tipo === "profissional"
+          tipo === "conversa" || tipo === "profissional"
             ? await obterConversa(id)
             : await iniciarConversa(id);
         const mensagensAtuais = await obterMensagens(conversaAtual.id);
@@ -86,6 +107,7 @@ export default function ChatScreen() {
 
         if (!ativo) return;
 
+        conversaId = conversaAtual.id;
         setUsuarioId(usuario.id);
         setConversa(conversaAtual);
         setMensagens(mensagensAtuais);
@@ -108,7 +130,7 @@ export default function ChatScreen() {
               return [...anteriores, novaMensagem];
             });
 
-            if (novaMensagem.remetente_id !== usuario.id) {
+            if (novaMensagem.remetente_id !== usuario.id && AppState.currentState === "active") {
               void marcarMensagensLidas(conversaAtual.id).catch(
                 console.error
               );
@@ -116,7 +138,9 @@ export default function ChatScreen() {
           }
         );
 
-        await marcarMensagensLidas(conversaAtual.id);
+        if (AppState.currentState === "active") {
+          await marcarMensagensLidas(conversaAtual.id);
+        }
       } catch (erro) {
         if (!ativo) return;
 
@@ -131,9 +155,10 @@ export default function ChatScreen() {
 
     return () => {
       ativo = false;
+      estadoApp.remove();
       cancelarSubscricao?.();
     };
-  }, [id, tipo, i18n]);
+  }, [id, tipo, i18n]));
 
   async function enviar() {
     const conteudo = texto.trim();

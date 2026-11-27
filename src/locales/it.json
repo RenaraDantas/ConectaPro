@@ -9,6 +9,7 @@
     "tentar_novamente": "Riprova",
     "sem_conversas": "Non hai ancora conversazioni",
     "descricao_vazia": "Qui appariranno i messaggi dei tuoi clienti.",
+    "descricao_vazia_cliente": "Cerca un professionista in Esplora per iniziare una conversazione.",
     "fotografia": "Foto",
     "sem_mensagens": "Non ci sono ancora messaggi.",
     "conversa": "Conversazione",
@@ -46,7 +47,7 @@
     "bloqueio_temporario": "L’accesso a ConectaPro è temporaneamente bloccato. Riavvia l’app per riprovare.",
     "verificar_sessao": "Verifica della sessione…",
     "sair": "Esci",
-    "desativada": "Biometria disattivata",
+    "desativada": "Esci",
     "autenticar": "Autenticati in ConectaPro",
     "cancelar": "Annulla",
     "codigo_dispositivo": "Usa il codice del dispositivo"
@@ -235,7 +236,7 @@
     }
   },
   "perfil_prof": {
-    "meu_perfil": "Il mio Profilo",
+    "meu_perfil": "Il mio profilo",
     "carregando_perfil": "Caricamento profilo...",
     "tipo_atendimento": "Tipo di servizio",
     "domicilio": "A domicilio",

@@ -9,6 +9,7 @@
     "tentar_novamente": "Tentar novamente",
     "sem_conversas": "Ainda não tens conversas",
     "descricao_vazia": "As mensagens dos teus clientes aparecem aqui.",
+    "descricao_vazia_cliente": "Encontra um profissional em Explorar para começares uma conversa.",
     "fotografia": "Fotografia",
     "sem_mensagens": "Ainda não há mensagens.",
     "conversa": "Conversa",
@@ -46,6 +47,7 @@
     "bloqueio_temporario": "O acesso à ConectaPro está temporariamente bloqueado. Reinicia a app para tentar novamente.",
     "verificar_sessao": "A verificar a sessão…",
     "sair": "Sair da conta",
+    "encerrar_sessao": "Sair da conta",
     "desativada": "Biometria desativada",
     "autenticar": "Autenticar na ConectaPro",
     "cancelar": "Cancelar",
@@ -288,7 +290,7 @@
       "placeholder_experiencia": "Conte-nos como foi a sua experiência com este profissional...",
       "submeter_btn": "Submeter Avaliação"
     },
-    "meu_perfil": "O meu perfil",
+    "meu_perfil": "Meu Perfil",
     "localizacao_vazia": "Localização por indicar",
     "descricao_vazia": "Este profissional ainda não adicionou uma descrição.",
     "campo_vazio": "Por indicar"
@@ -382,7 +384,7 @@
     }
   },
   "perfil_user": {
-    "meu_perfil": "Meu Perfil",
+    "meu_perfil": "MEU PERFIL",
     "editar_perfil": "Editar Perfil",
     "nome_completo": "Nome Completo",
     "placeholder_nome": "Seu nome",

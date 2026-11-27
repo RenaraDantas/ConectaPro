@@ -13,6 +13,7 @@ type PrivacyNoticeProps = {
 
 export function PrivacyNotice({ visible, onClose, onConfirm }: PrivacyNoticeProps) {
   const notice = privacyNotice;
+  const [overview, effectiveDate] = notice.intro;
 
   async function openSource(url: string) {
     try {
@@ -26,13 +27,14 @@ export function PrivacyNotice({ visible, onClose, onConfirm }: PrivacyNoticeProp
     <Modal visible={visible} animationType="fade" onRequestClose={onClose}>
       <SafeAreaView style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Text accessibilityRole="header" style={styles.title}>{notice.title}</Text>
-          {notice.intro.map((paragraph) => (
-            <Text key={paragraph} style={styles.body}>{paragraph}</Text>
-          ))}
-          <Text style={styles.body}>
-            ConectaPro keeps the notice version, language and confirmation time with your account to record which notice was shown during registration.
-          </Text>
+          <View style={styles.introduction}>
+            <Text accessibilityRole="header" style={styles.title}>{notice.title}</Text>
+            <Text style={styles.date}>{effectiveDate}</Text>
+            <Text style={styles.body}>{overview}</Text>
+            <Text style={styles.body}>
+              ConectaPro keeps the notice version, language and confirmation time with your account to record which notice was shown during registration.
+            </Text>
+          </View>
           {notice.sections.map(({ heading, paragraphs }) => (
             <View key={heading} style={styles.section}>
               <Text accessibilityRole="header" style={styles.heading}>{heading}</Text>
@@ -42,7 +44,7 @@ export function PrivacyNotice({ visible, onClose, onConfirm }: PrivacyNoticeProp
                   <Text key={paragraph} style={styles.body}>
                     {before}
                     {after !== undefined && (
-                      <Text accessibilityRole="link" onPress={() => void openSource(notice.complaintUrl)} style={styles.link}>
+                      <Text accessibilityRole="link" onPress={() => void openSource(notice.complaintUrl)} style={styles.inlineLink}>
                         ico.org.uk/make-a-complaint
                       </Text>
                     )}
@@ -55,9 +57,9 @@ export function PrivacyNotice({ visible, onClose, onConfirm }: PrivacyNoticeProp
           <View style={styles.section}>
             <Text accessibilityRole="header" style={styles.heading}>{notice.sourcesHeading}</Text>
             {notice.sources.map(({ label, url }) => (
-              <Text key={url} accessibilityRole="link" onPress={() => void openSource(url)} style={styles.link}>
-                {label}
-              </Text>
+              <Pressable key={url} accessibilityRole="link" onPress={() => void openSource(url)} style={styles.source}>
+                <Text style={[styles.body, styles.inlineLink]}>{label}</Text>
+              </Pressable>
             ))}
           </View>
         </ScrollView>
@@ -69,8 +71,8 @@ export function PrivacyNotice({ visible, onClose, onConfirm }: PrivacyNoticeProp
               onPress={onConfirm}
             />
           )}
-          <Pressable accessibilityRole="button" onPress={onClose} style={styles.close}>
-            <Text style={styles.link}>
+          <Pressable accessibilityRole="button" onPress={onClose} style={styles.linkButton}>
+            <Text style={styles.footerLink}>
               {onConfirm ? "Back to registration" : "Close"}
             </Text>
           </Pressable>
@@ -93,8 +95,8 @@ export function PrivacyNoticeLink() {
 
   return (
     <>
-      <Pressable accessibilityRole="button" onPress={openNotice} style={styles.close}>
-        <Text style={styles.link}>{isPortuguese ? "Aviso de privacidade" : "Privacy notice"}</Text>
+      <Pressable accessibilityRole="button" onPress={openNotice} style={styles.linkButton}>
+        <Text style={styles.footerLink}>{isPortuguese ? "Aviso de privacidade" : "Privacy notice"}</Text>
       </Pressable>
       {visible && <PrivacyNotice visible={visible} onClose={() => setVisible(false)} />}
     </>
@@ -103,12 +105,31 @@ export function PrivacyNoticeLink() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: "#fff" },
-  content: { padding: 24, gap: 12 },
-  title: { fontSize: 25, fontWeight: "700", color: "#17324d" },
-  body: { color: "#24384b", fontSize: 16, lineHeight: 24 },
-  section: { gap: 8, marginTop: 8 },
-  heading: { color: "#17324d", fontSize: 18, fontWeight: "700" },
-  actions: { paddingTop: 12, paddingHorizontal: 24, borderTopWidth: 1, borderColor: "#e2e8f0" },
-  close: { alignItems: "center", justifyContent: "center", minHeight: 44, paddingVertical: 8 },
-  link: { color: "#0b51a3", fontSize: 15, textDecorationLine: "underline" },
+  content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24, gap: 16 },
+  introduction: {
+    padding: 16,
+    gap: 8,
+    borderRadius: 12,
+    backgroundColor: "#f3f7fb",
+  },
+  title: { fontSize: 21, lineHeight: 28, fontWeight: "600", color: "#17324d" },
+  date: { fontSize: 12, lineHeight: 17, color: "#475569" },
+  body: { fontSize: 14, lineHeight: 21, color: "#334155" },
+  section: {
+    gap: 8,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: "#dbe4ed",
+  },
+  heading: { color: "#17324d", fontSize: 15, lineHeight: 21, fontWeight: "600" },
+  source: { justifyContent: "center", minHeight: 44, paddingVertical: 6 },
+  actions: {
+    paddingTop: 8,
+    paddingHorizontal: 20,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: "#dbe4ed",
+  },
+  linkButton: { alignItems: "center", justifyContent: "center", minHeight: 44, paddingVertical: 8 },
+  inlineLink: { color: "#0b51a3", textDecorationLine: "underline" },
+  footerLink: { color: "#0b51a3", fontSize: 13, textDecorationLine: "underline", textAlign: "center" },
 });

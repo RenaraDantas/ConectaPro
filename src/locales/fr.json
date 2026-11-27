@@ -9,6 +9,7 @@
     "tentar_novamente": "Réessayer",
     "sem_conversas": "Aucune conversation pour le moment",
     "descricao_vazia": "Les messages de vos clients apparaîtront ici.",
+    "descricao_vazia_cliente": "Trouve un professionnel dans Explorer pour démarrer une conversation.",
     "fotografia": "Photo",
     "sem_mensagens": "Aucun message pour le moment.",
     "conversa": "Conversation",
@@ -46,7 +47,7 @@
     "bloqueio_temporario": "L’accès à ConectaPro est temporairement bloqué. Redémarrez l’application pour réessayer.",
     "verificar_sessao": "Vérification de la session…",
     "sair": "Se déconnecter",
-    "desativada": "Biométrie désactivée",
+    "desativada": "Se déconnecter",
     "autenticar": "S’authentifier dans ConectaPro",
     "cancelar": "Annuler",
     "codigo_dispositivo": "Utiliser le code de l’appareil"
@@ -378,7 +379,7 @@
     }
   },
   "perfil_user": {
-    "meu_perfil": "Mon Profil",
+    "meu_perfil": "MON PROFIL",
     "editar_perfil": "Modifier le Profil",
     "nome_completo": "Nom Complet",
     "placeholder_nome": "Votre nom",

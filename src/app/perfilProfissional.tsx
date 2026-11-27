@@ -22,7 +22,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { PrivacyNoticeLink } from "../components/privacyNotice";
+import { RodapePerfil } from "../components/rodapePerfil";
 import VisualizadorImagem from "../components/visualizadorImagem";
 import { supabase } from "../services/supabase";
 import { traduzirArea } from "../utils/areasAtuacao";
@@ -52,24 +52,6 @@ export default function PerfilProfissional() {
 
   const segments = useSegments();
   const naAbaMeuPerfil = segments[0] === "(tabsProf)";
-  const saidaEmCurso = useRef(false);
-
-  async function sairDaConta() {
-    if (saidaEmCurso.current) return;
-    saidaEmCurso.current = true;
-
-    try {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
-
-      router.replace("/landing");
-    } catch (error) {
-      console.error("Erro ao sair da conta:", error);
-      Alert.alert(t("login.alertas.erro"), t("perfil_prof.alertas.erro_sair"));
-    } finally {
-      saidaEmCurso.current = false;
-    }
-  }
 
   const [idLogado, setIdLogado] = useState<string | null>(null);
   const [isOwner, setIsOwner] = useState(false);
@@ -407,16 +389,7 @@ export default function PerfilProfissional() {
           <View style={styles.fixedHeader}>
 
             <View style={styles.coverContainer}>
-              {naAbaMeuPerfil && isOwner ? (
-                <Pressable
-                  style={styles.backButton}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("biometria.sair")}
-                  onPress={sairDaConta}
-                >
-                  <Feather name="arrow-left" size={24} color="#fff" />
-                </Pressable>
-              ) : router.canGoBack() ? (
+              {!naAbaMeuPerfil && router.canGoBack() && (
                 <Pressable
                   style={styles.backButton}
                   accessibilityRole="button"
@@ -425,7 +398,7 @@ export default function PerfilProfissional() {
                 >
                   <Feather name="arrow-left" size={24} color="#fff" />
                 </Pressable>
-              ) : null}
+              )}
 
               <View style={styles.coverNameWrapper}>
                 <Text style={styles.profNameCover} numberOfLines={2}>
@@ -512,8 +485,9 @@ export default function PerfilProfissional() {
             ref={contentScrollRef}
             style={styles.scrollContainer}
             contentContainerStyle={{
+              flexGrow: 1,
               paddingHorizontal: 20,
-              paddingBottom: Math.max(insets.bottom, 16) + 24,
+              paddingBottom: naAbaMeuPerfil ? 4 : Math.max(insets.bottom, 16) + (isOwner ? 0 : 24),
             }}
             showsVerticalScrollIndicator={false}
           >
@@ -613,7 +587,7 @@ export default function PerfilProfissional() {
               )}
             </View>
 
-            <View style={[styles.sectionBlock, { paddingBottom: 120 }]} onLayout={(e: LayoutChangeEvent) => salvarPosicaoY("avaliacoes", e.nativeEvent.layout.y)}>
+            <View style={[styles.sectionBlock, !isOwner && { paddingBottom: 120 }]} onLayout={(e: LayoutChangeEvent) => salvarPosicaoY("avaliacoes", e.nativeEvent.layout.y)}>
               <View style={styles.avaliacoesHeaderRow}>
                 <Text style={styles.sectionTitle}>{t('perfil_prof.avaliacoes_titulo')}</Text>
 
@@ -672,7 +646,6 @@ export default function PerfilProfissional() {
               )}
             </View>
 
-            {/* Botão para iniciar conversa com o profissional */}
             {!isOwner && idLogado && (
               <TouchableOpacity
                 style={styles.botaoMensagem}
@@ -692,7 +665,7 @@ export default function PerfilProfissional() {
               </TouchableOpacity>
             )}
 
-            {isOwner && <PrivacyNoticeLink />}
+            {isOwner && <RodapePerfil />}
           </ScrollView>
 
           <Modal

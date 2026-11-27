@@ -1,82 +1,13 @@
 import { Feather } from "@expo/vector-icons";
-import { Tabs, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { Tabs } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { obterUsuarioAtual } from "../../services/chatService";
-import { supabase } from "../../services/supabase";
+import { useMensagensNaoLidas } from "../../hooks/useMensagensNaoLidas";
 
 export default function TabsProfLayout() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const [mensagensNaoLidas, setMensagensNaoLidas] = useState(0);
-
-  useFocusEffect(
-    useCallback(() => {
-      let ativo = true;
-      let removerCanal: (() => void) | undefined;
-
-      async function acompanharMensagens() {
-        const { id: profissionalId } = await obterUsuarioAtual();
-        if (!ativo) return;
-
-        let ultimaConsulta = 0;
-
-        async function atualizarContador() {
-          const consulta = ++ultimaConsulta;
-          const { count, error } = await supabase
-            .from("mensagens")
-            .select("id, conversas!inner(profissional_id)", {
-              count: "exact",
-              head: true,
-            })
-            .eq("conversas.profissional_id", profissionalId)
-            .neq("remetente_id", profissionalId)
-            .is("lida_em", null);
-
-          if (error) throw error;
-          if (ativo && consulta === ultimaConsulta) {
-            setMensagensNaoLidas(count ?? 0);
-          }
-        }
-
-        function atualizar() {
-          void atualizarContador().catch((error) => {
-            if (ativo) console.error("Erro ao contar mensagens por ler:", error);
-          });
-        }
-
-        const filtro = {
-          schema: "public",
-          table: "mensagens",
-          filter: `remetente_id=neq.${profissionalId}`,
-        };
-
-        const canal = supabase
-          .channel(`mensagens-nao-lidas:${profissionalId}`)
-          .on("postgres_changes", { ...filtro, event: "INSERT" }, atualizar)
-          .on("postgres_changes", { ...filtro, event: "UPDATE" }, atualizar)
-          .subscribe((estado) => {
-            if (ativo && estado === "SUBSCRIBED") atualizar();
-          });
-
-        removerCanal = () => {
-          void supabase.removeChannel(canal);
-        };
-
-        atualizar();
-      }
-
-      void acompanharMensagens().catch((error) => {
-        if (ativo) console.error("Erro ao acompanhar novas mensagens:", error);
-      });
-
-      return () => {
-        ativo = false;
-        removerCanal?.();
-      };
-    }, [])
-  );
+  const mensagensNaoLidas = useMensagensNaoLidas("profissional");
 
   const estiloBarraPadrao = {
     backgroundColor: "#ffffff",
@@ -125,8 +56,7 @@ export default function TabsProfLayout() {
         name="mensagens"
         options={{
           title: t("chat.aba_mensagens"),
-          tabBarBadge:
-            mensagensNaoLidas > 99 ? "99+" : mensagensNaoLidas || undefined,
+          tabBarBadge: mensagensNaoLidas,
           tabBarIcon: ({ color, size }) => (
             <Feather
               name="message-circle"

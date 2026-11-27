@@ -9,6 +9,7 @@
     "tentar_novamente": "重试",
     "sem_conversas": "暂无对话",
     "descricao_vazia": "客户的消息会显示在这里。",
+    "descricao_vazia_cliente": "在探索页面找到专业人士，即可开始对话。",
     "fotografia": "照片",
     "sem_mensagens": "暂无消息。",
     "conversa": "对话",
@@ -46,7 +47,7 @@
     "bloqueio_temporario": "ConectaPro 访问暂时受限，请重启应用后重试。",
     "verificar_sessao": "正在验证会话…",
     "sair": "退出登录",
-    "desativada": "生物识别已关闭",
+    "desativada": "退出登录",
     "autenticar": "在 ConectaPro 中验证身份",
     "cancelar": "取消",
     "codigo_dispositivo": "使用设备密码"

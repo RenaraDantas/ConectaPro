@@ -9,6 +9,7 @@
     "tentar_novamente": "دوبارہ کوشش کریں",
     "sem_conversas": "ابھی کوئی گفتگو نہیں ہے",
     "descricao_vazia": "آپ کے گاہکوں کے پیغامات یہاں ظاہر ہوں گے۔",
+    "descricao_vazia_cliente": "گفتگو شروع کرنے کے لیے تلاش میں کسی پیشہ ور کو تلاش کریں۔",
     "fotografia": "تصویر",
     "sem_mensagens": "ابھی کوئی پیغام نہیں ہے۔",
     "conversa": "گفتگو",
@@ -46,7 +47,7 @@
     "bloqueio_temporario": "ConectaPro تک رسائی عارضی طور پر بند ہے۔ دوبارہ کوشش کرنے کے لیے ایپ دوبارہ کھولیں۔",
     "verificar_sessao": "سیشن کی جانچ جاری ہے…",
     "sair": "سائن آؤٹ کریں",
-    "desativada": "بایومیٹرک سہولت غیر فعال ہے",
+    "desativada": "سائن آؤٹ کریں",
     "autenticar": "ConectaPro میں اپنی شناخت کی تصدیق کریں",
     "cancelar": "منسوخ کریں",
     "codigo_dispositivo": "آلے کا پاس کوڈ استعمال کریں"
